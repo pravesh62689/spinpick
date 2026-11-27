@@ -1,4 +1,4 @@
-// Usage: node scripts/gsc-audit.mjs [--site https://spinpick.pages.dev/] [--submit-sitemap]
+// Usage: node scripts/gsc-audit.mjs [--site https://spinpick-app.pages.dev/] [--submit-sitemap]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +11,7 @@ function argVal(flag) {
   return i > -1 ? process.argv[i + 1] : null;
 }
 
-const siteUrl = (argVal('--site') || 'https://spinpick.pages.dev/').replace(/\/?$/, '/');
+const siteUrl = (argVal('--site') || 'https://spinpick-app.pages.dev/').replace(/\/?$/, '/');
 const submitSitemap = process.argv.includes('--submit-sitemap');
 const tokenPath = path.join(REPO_ROOT, 'secrets', 'token-gsc-spinpick.json');
 

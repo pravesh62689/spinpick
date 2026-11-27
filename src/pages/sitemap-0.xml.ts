@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 export const GET: APIRoute = ({ site }) => {
-  const origin = (site?.origin || 'https://spinpick.pages.dev').replace(/\/$/, '');
+  const origin = (site?.origin || 'https://spinpick-app.pages.dev').replace(/\/$/, '');
   const pagesDir = path.resolve(process.cwd(), 'src/pages');
 
   const routes: string[] = ['/'];

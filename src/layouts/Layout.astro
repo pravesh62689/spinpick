@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { title, description, noindex = false, jsonLd, pageTitleFull = false } = Astro.props;
-const siteOrigin = Astro.site?.origin || 'https://spinpick.pages.dev';
+const siteOrigin = Astro.site?.origin || 'https://spinpick-app.pages.dev';
 const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonicalUrl = new URL(normalizedPath, siteOrigin);
 const ogImageUrl = new URL('/og-default.png', siteOrigin).href;

@@ -6,7 +6,7 @@ on:
       base_url:
         description: 'Live production URL to test'
         required: true
-        default: 'https://spinpick.pages.dev'
+        default: 'https://spinpick-app.pages.dev'
 
 jobs:
   live-e2e-and-lighthouse:

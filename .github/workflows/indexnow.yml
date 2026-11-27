@@ -15,7 +15,7 @@ jobs:
       - name: Wait for live key file and ping IndexNow
         run: |
           KEY="d4e8b1a7c9f0423681e5a2b9c7d3f014"
-          HOST="spinpick.pages.dev"
+          HOST="spinpick-app.pages.dev"
           KEY_LOC="https://${HOST}/${KEY}.txt"
           for i in $(seq 1 12); do
             STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$KEY_LOC")
@@ -25,16 +25,16 @@ jobs:
           done
           node -e '
             (async () => {
-              const sm = await fetch("https://spinpick.pages.dev/sitemap-0.xml").then(r => r.text());
+              const sm = await fetch("https://spinpick-app.pages.dev/sitemap-0.xml").then(r => r.text());
               const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
               if (!urls.length) throw new Error("No sitemap URLs found");
               const res = await fetch("https://api.indexnow.org/indexnow", {
                 method: "POST",
                 headers: { "Content-Type": "application/json; charset=utf-8" },
                 body: JSON.stringify({
-                  host: "spinpick.pages.dev",
+                  host: "spinpick-app.pages.dev",
                   key: "d4e8b1a7c9f0423681e5a2b9c7d3f014",
-                  keyLocation: "https://spinpick.pages.dev/d4e8b1a7c9f0423681e5a2b9c7d3f014.txt",
+                  keyLocation: "https://spinpick-app.pages.dev/d4e8b1a7c9f0423681e5a2b9c7d3f014.txt",
                   urlList: urls
                 })
               });

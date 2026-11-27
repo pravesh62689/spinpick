@@ -4,7 +4,7 @@ import ToolArticle from '../../components/ToolArticle.astro';
 import { getToolBySlug } from '../../data/tools';
 
 const tool = getToolBySlug('yes-no-wheel');
-const url = 'https://spinpick.pages.dev/tools/yes-no-wheel/';
+const url = 'https://spinpick-app.pages.dev/tools/yes-no-wheel/';
 const jsonLd = [
   {
     '@type': 'WebApplication',
@@ -18,8 +18,8 @@ const jsonLd = [
   {
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick.pages.dev/' },
-      { '@type': 'ListItem', position: 2, name: 'Tools Hub', item: 'https://spinpick.pages.dev/tools/' },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick-app.pages.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools Hub', item: 'https://spinpick-app.pages.dev/tools/' },
       { '@type': 'ListItem', position: 3, name: tool.name, item: url },
     ],
   },

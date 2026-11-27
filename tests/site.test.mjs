@@ -24,7 +24,7 @@ test('Static files: robots.txt, ads.txt, _headers, IndexNow key exist', () => {
     assert.ok(fs.existsSync(path.join(rootDir, rel)), `Missing ${rel}`);
   }
   const robots = fs.readFileSync(path.join(rootDir, 'public/robots.txt'), 'utf8');
-  assert.ok(robots.includes('https://spinpick.pages.dev/sitemap-index.xml'));
+  assert.ok(robots.includes('https://spinpick-app.pages.dev/sitemap-index.xml'));
 });
 
 test('All 9 tool pages and legal pages exist', () => {

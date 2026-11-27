@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://spinpick.pages.dev',
+  site: 'https://spinpick-app.pages.dev',
   output: 'static',
   build: {
     format: 'directory',
