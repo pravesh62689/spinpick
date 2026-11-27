@@ -1,45 +1,52 @@
 {
-  "enabled": false,
-  "siteId": "",
+  "enabled": true,
+  "siteId": "6234377",
   "units": {
     "popunder": {
-      "id": "",
+      "id": "32523687",
       "name": "SpinPick_Popunder_1",
-      "enabled": false,
-      "src": ""
+      "enabled": true,
+      "src": "https://abscloud.org/1/4cff2c4c868242d6d41f07dc339d4e0a"
     },
-    "728x90": {
-      "id": "",
-      "name": "SpinPick_728x90_1",
-      "enabled": false,
-      "key": "",
-      "width": 728,
-      "height": 90,
-      "src": ""
-    },
-    "300x250": {
-      "id": "",
-      "name": "SpinPick_300x250_1",
-      "enabled": false,
-      "key": "",
-      "width": 300,
-      "height": 250,
-      "src": ""
+    "native": {
+      "id": "32523688",
+      "name": "SpinPick_Native_1",
+      "enabled": true,
+      "src": "https://bauval.org/21/37c113d6277e3d2aec1272ce4e32b472",
+      "containerId": "container-37c113d6277e3d2aec1272ce4e32b472"
     },
     "320x50": {
-      "id": "",
+      "id": "32523689",
       "name": "SpinPick_320x50_1",
-      "enabled": false,
-      "key": "",
+      "enabled": true,
+      "key": "30efcf4ac6608bf27d020992cafab6f2",
       "width": 320,
       "height": 50,
-      "src": ""
+      "src": "https://bauval.org/22/30efcf4ac6608bf27d020992cafab6f2"
+    },
+    "300x250": {
+      "id": "32523690",
+      "name": "SpinPick_300x250_1",
+      "enabled": true,
+      "key": "b306d4fd854f32500271b9aae53369e5",
+      "width": 300,
+      "height": 250,
+      "src": "https://bauval.org/22/b306d4fd854f32500271b9aae53369e5"
+    },
+    "728x90": {
+      "id": "32523691",
+      "name": "SpinPick_728x90_1",
+      "enabled": true,
+      "key": "3d7ea59072396695893e0fa3ba22d776",
+      "width": 728,
+      "height": 90,
+      "src": "https://bauval.org/22/3d7ea59072396695893e0fa3ba22d776"
     }
   },
   "networks": {
     "adsterra": {
-      "siteId": "",
-      "status": "pending_human_setup"
+      "siteId": "6234377",
+      "status": "approved"
     },
     "clickadu": {
       "siteId": "",

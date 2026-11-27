@@ -38,9 +38,11 @@ test('All 9 tool pages and legal pages exist', () => {
 
 test('Ad zones config and Privacy disclosures', () => {
   const zones = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/adZones.json'), 'utf8'));
-  assert.strictEqual(typeof zones.enabled, 'boolean');
-  for (const unit of ['popunder', '728x90', '300x250', '320x50']) {
+  assert.strictEqual(zones.enabled, true);
+  assert.strictEqual(zones.siteId, '6234377');
+  for (const unit of ['popunder', 'native', '728x90', '300x250', '320x50']) {
     assert.ok(unit in zones.units, `Missing unit ${unit} in adZones.json`);
+    assert.strictEqual(zones.units[unit].enabled, true, `Unit ${unit} must be enabled`);
   }
   const privacy = fs.readFileSync(path.join(rootDir, 'src/pages/privacy.astro'), 'utf8');
   assert.ok(privacy.includes('Adsterra'));

@@ -3,58 +3,121 @@ import adZones from '../data/adZones.json';
 import { isAdsEnabled, isExemptRoute } from '../lib/adManager';
 
 interface Props {
-  unit: '728x90' | '300x250' | '320x50';
+  unit: '728x90' | '300x250' | '320x50' | 'native';
+  sticky?: boolean;
 }
 
-const { unit } = Astro.props;
+const { unit, sticky = false } = Astro.props;
 const adsEnabled = isAdsEnabled(import.meta.env.PUBLIC_ADS_ENABLED);
 const exempt = isExemptRoute(Astro.url.pathname);
 const cfg = (adZones.units as Record<string, any>)[unit];
-const active = Boolean(adsEnabled && !exempt && cfg?.enabled && cfg?.src && cfg?.key);
+const active = Boolean(adsEnabled && !exempt && cfg?.enabled && cfg?.src && (unit === 'native' || cfg?.key));
+const slotWidth = unit === 'native' ? 300 : cfg?.width || 300;
+const slotHeight = unit === 'native' ? 120 : cfg?.height || 50;
 ---
 {!exempt && (
   <div
-    class={`sp-ad-slot sp-ad-${unit} ${unit === '320x50' ? 'sp-ad-sticky-mobile' : ''}`}
+    class={`sp-ad-slot sp-ad-${unit} ${unit === '320x50' && sticky ? 'sp-ad-sticky-mobile' : ''}`}
     data-ad-unit={unit}
+    data-ad-id={cfg?.id || ''}
     data-ad-active={active ? 'true' : 'false'}
-    style={`min-width: ${cfg?.width || 300}px; min-height: ${cfg?.height || 50}px;`}
+    data-ad-key={cfg?.key || ''}
+    data-ad-width={String(slotWidth)}
+    data-ad-height={String(slotHeight)}
+    data-ad-src={cfg?.src || ''}
+    style={`min-width: ${slotWidth}px; min-height: ${slotHeight}px;`}
   >
-    {active && (
+    {active && unit === 'native' && (
       <>
-        <script is:inline define:vars={{ adKey: cfg.key, adWidth: cfg.width, adHeight: cfg.height }}>
-          atOptions = {
-            key: adKey,
-            format: 'iframe',
-            height: adHeight,
-            width: adWidth,
-            params: {}
-          };
-        </script>
-        <script data-cfasync="false" src={cfg.src}></script>
+        <script async data-cfasync="false" src={cfg.src}></script>
+        <div id={cfg.containerId}></div>
       </>
+    )}
+    {active && unit !== 'native' && (
+      <div class="sp-ad-mount" data-ad-mount="pending"></div>
     )}
   </div>
 )}
+
+<script is:inline>
+  (function () {
+    if (window.__spAdLoaderInit) return;
+    window.__spAdLoaderInit = true;
+
+    function mountBanners() {
+      if (window.__spBannersMounted) return;
+      window.__spBannersMounted = true;
+      var slots = document.querySelectorAll('.sp-ad-slot[data-ad-active="true"][data-ad-key]');
+      slots.forEach(function (slot) {
+        if (slot.getAttribute('data-ad-unit') === 'native') return;
+        var style = window.getComputedStyle(slot);
+        if (style.display === 'none') return;
+        var key = slot.getAttribute('data-ad-key');
+        var width = Number(slot.getAttribute('data-ad-width') || '300');
+        var height = Number(slot.getAttribute('data-ad-height') || '50');
+        var src = slot.getAttribute('data-ad-src');
+        var mount = slot.querySelector('.sp-ad-mount');
+        if (!key || !src || !mount || mount.getAttribute('data-ad-mount') === 'done') return;
+        mount.setAttribute('data-ad-mount', 'done');
+
+        var optScript = document.createElement('script');
+        optScript.text = 'atOptions = ' + JSON.stringify({ key: key, format: 'iframe', height: height, width: width, params: {} }) + ';';
+        var invScript = document.createElement('script');
+        invScript.setAttribute('data-cfasync', 'false');
+        invScript.src = src;
+        mount.appendChild(optScript);
+        mount.appendChild(invScript);
+      });
+    }
+
+    var onFirstInteract = function () {
+      mountBanners();
+      window.removeEventListener('pointerdown', onFirstInteract);
+      window.removeEventListener('keydown', onFirstInteract);
+      window.removeEventListener('scroll', onFirstInteract);
+    };
+
+    window.addEventListener('pointerdown', onFirstInteract, { once: true, passive: true });
+    window.addEventListener('keydown', onFirstInteract, { once: true, passive: true });
+    window.addEventListener('scroll', onFirstInteract, { once: true, passive: true });
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(mountBanners, { timeout: 1800 });
+    } else {
+      window.setTimeout(mountBanners, 1200);
+    }
+  })();
+</script>
 
 <style>
   .sp-ad-slot {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin: 1.25rem auto;
+    margin: 1.5rem auto;
     overflow: hidden;
   }
   .sp-ad-slot[data-ad-active='false'] {
     display: none;
   }
+  .sp-ad-native {
+    width: 100%;
+    max-width: 960px;
+  }
   .sp-ad-728x90 {
     max-width: 728px;
+    height: 90px;
+  }
+  .sp-ad-300x250 {
+    max-width: 300px;
+    height: 250px;
   }
   @media (max-width: 767px) {
     .sp-ad-728x90 {
       display: none !important;
       min-width: 0 !important;
       min-height: 0 !important;
+      height: 0 !important;
       margin: 0 !important;
     }
   }
@@ -62,18 +125,24 @@ const active = Boolean(adsEnabled && !exempt && cfg?.enabled && cfg?.src && cfg?
     display: none;
   }
   @media (max-width: 767px) {
-    .sp-ad-sticky-mobile[data-ad-active='true'] {
+    .sp-ad-320x50[data-ad-active='true'] {
       display: flex;
+      max-width: 320px;
+      height: 50px;
+    }
+    .sp-ad-sticky-mobile[data-ad-active='true'] {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
+      max-width: 100%;
       z-index: 45;
       margin: 0 auto;
       background: var(--surface-container-lowest);
       border-top: 1px solid var(--outline-variant);
       padding: 4px 0;
       min-height: 58px;
+      height: 58px;
     }
   }
 </style>

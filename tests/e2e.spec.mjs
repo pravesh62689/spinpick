@@ -84,3 +84,26 @@ test('Legal pages and SEO endpoints respond cleanly', async ({ page, request }) 
   expect(sm0.status()).toBe(200);
   expect(await sm0.text()).toContain('/tools/wheel-spinner/');
 });
+
+test('Live smoke: Adsterra banners load on home/tools and popunder fires only after first result', async ({ page }) => {
+  const baseUrl = process.env.BASE_URL || '';
+  test.skip(!baseUrl || baseUrl.includes('localhost'), 'Live-only smoke test');
+
+  const requested = [];
+  page.on('request', (req) => requested.push(req.url()));
+
+  await page.goto('/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(2000);
+
+  expect(requested.some((u) => u.includes('abscloud.org/1/4cff2c4c868242d6d41f07dc339d4e0a')), 'Popunder must NOT load on page load').toBe(false);
+  await expect(page.locator('#container-37c113d6277e3d2aec1272ce4e32b472')).toHaveCount(1);
+  expect(await page.locator('.sp-ad-slot[data-ad-active="true"]').count()).toBeGreaterThanOrEqual(3);
+
+  await page.goto('/tools/name-picker/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(1600);
+  expect(requested.some((u) => u.includes('abscloud.org/1/4cff2c4c868242d6d41f07dc339d4e0a')), 'Popunder must NOT load before first result').toBe(false);
+
+  await page.click('#pickNameBtn');
+  await page.waitForTimeout(800);
+  expect(requested.some((u) => u.includes('abscloud.org/1/4cff2c4c868242d6d41f07dc339d4e0a')), 'Popunder should load after first result').toBe(true);
+});
