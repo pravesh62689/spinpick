@@ -70,6 +70,23 @@ const slotHeight = unit === 'native' ? 120 : cfg?.height || 50;
       });
     }
 
+    if ('MutationObserver' in window) {
+      var obs = new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          m.addedNodes.forEach(function (n) {
+            if (n.nodeType === 1) {
+              var el = n;
+              if (el.tagName === 'IFRAME' && !el.getAttribute('title')) el.setAttribute('title', 'Advertisement');
+              if (el.querySelectorAll) {
+                el.querySelectorAll('iframe:not([title])').forEach(function (f) { f.setAttribute('title', 'Advertisement'); });
+              }
+            }
+          });
+        });
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+    }
+
     var onFirstInteract = function () {
       mountBanners();
       window.removeEventListener('pointerdown', onFirstInteract);
