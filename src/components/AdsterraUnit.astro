@@ -3,7 +3,7 @@ import adZones from '../data/adZones.json';
 import { isAdsEnabled, isExemptRoute } from '../lib/adManager';
 
 interface Props {
-  unit: '728x90' | '300x250' | '320x50' | 'native';
+  unit: '728x90' | '300x250' | '320x50' | 'native' | 'socialbar';
   sticky?: boolean;
 }
 
@@ -11,11 +11,14 @@ const { unit, sticky = false } = Astro.props;
 const adsEnabled = isAdsEnabled(import.meta.env.PUBLIC_ADS_ENABLED);
 const exempt = isExemptRoute(Astro.url.pathname);
 const cfg = (adZones.units as Record<string, any>)[unit];
-const active = Boolean(adsEnabled && !exempt && cfg?.enabled && cfg?.src && (unit === 'native' || cfg?.key));
+const active = Boolean(adsEnabled && !exempt && cfg?.enabled && cfg?.src && (unit === 'native' || unit === 'socialbar' || cfg?.key));
 const slotWidth = unit === 'native' ? 300 : cfg?.width || 300;
 const slotHeight = unit === 'native' ? 120 : cfg?.height || 50;
 ---
-{!exempt && (
+{!exempt && unit === 'socialbar' && active && (
+  <div data-ad-unit="socialbar" data-ad-id={cfg?.id || ''} data-ad-active="true" data-ad-src={cfg.src} hidden></div>
+)}
+{!exempt && unit !== 'socialbar' && (
   <div
     class={`sp-ad-slot sp-ad-${unit} ${unit === '320x50' && sticky ? 'sp-ad-sticky-mobile' : ''}`}
     data-ad-unit={unit}
@@ -68,6 +71,18 @@ const slotHeight = unit === 'native' ? 120 : cfg?.height || 50;
         mount.appendChild(optScript);
         mount.appendChild(invScript);
       });
+
+      var sb = document.querySelector('[data-ad-unit="socialbar"][data-ad-active="true"]');
+      if (sb && !window.__spSocialBarMounted) {
+        window.__spSocialBarMounted = true;
+        var sbSrc = sb.getAttribute('data-ad-src');
+        if (sbSrc) {
+          var sbScript = document.createElement('script');
+          sbScript.setAttribute('data-cfasync', 'false');
+          sbScript.src = sbSrc;
+          document.body.appendChild(sbScript);
+        }
+      }
     }
 
     if ('MutationObserver' in window) {

@@ -43,10 +43,10 @@
       "src": "https://bauval.org/22/3d7ea59072396695893e0fa3ba22d776"
     },
     "socialbar": {
-      "id": "",
+      "id": "32524335",
       "name": "SpinPick_SocialBar_1",
-      "enabled": false,
-      "src": ""
+      "enabled": true,
+      "src": "https://bauval.org/14/7957cc9a9475f7746f30733d56f4cd9b"
     }
   },
   "networks": {

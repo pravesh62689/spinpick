@@ -104,6 +104,9 @@ test('Live smoke: Adsterra banners load on home/tools and popunder fires only af
   await page.waitForTimeout(2000);
 
   expect(requested.some((u) => u.includes('abscloud.org/1/4cff2c4c868242d6d41f07dc339d4e0a')), 'Popunder must NOT load on page load').toBe(false);
+  expect(requested.some((u) => u.includes('bauval.org/14/7957cc9a9475f7746f30733d56f4cd9b')), 'Social Bar should load on idle').toBe(true);
+  await expect(page.locator('#mainSpinBtn')).toBeVisible();
+  await page.locator('#mainSpinBtn').click({ trial: true });
   await expect(page.locator('#container-37c113d6277e3d2aec1272ce4e32b472')).toHaveCount(1);
   expect(await page.locator('.sp-ad-slot[data-ad-active="true"]').count()).toBeGreaterThanOrEqual(3);
 
