@@ -1,10 +1,13 @@
 ---
 interface Props {
   heading?: string;
+  defaultEntries?: string[];
+  presetName?: string;
 }
-const { heading = 'SpinPick Wheel Spinner' } = Astro.props;
+const { heading = 'SpinPick Wheel Spinner', defaultEntries, presetName = '' } = Astro.props;
+const defaultEntriesJson = JSON.stringify(defaultEntries || []);
 ---
-<section class="sp-wheel-arena" id="wheelArena">
+<section class="sp-wheel-arena" id="wheelArena" data-default-entries={defaultEntriesJson} data-preset-name={presetName}>
   <div class="sp-status-bar">
     <span class="sp-pill">
       <span class="sp-dot"></span>
@@ -50,7 +53,15 @@ const { heading = 'SpinPick Wheel Spinner' } = Astro.props;
         </label>
         <button type="button" class="sp-btn sp-btn-secondary" id="soundToggleBtn" aria-pressed="true">Sound: ON</button>
         <button type="button" class="sp-btn sp-btn-secondary" id="shareUrlBtn">Share Link</button>
+        <button type="button" class="sp-btn sp-btn-secondary" id="embedWheelBtn">Embed this wheel</button>
         <button type="button" class="sp-btn sp-btn-secondary" id="fullscreenBtn">Fullscreen</button>
+      </div>
+      <div class="sp-embed-box" id="embedCodeBox" hidden>
+        <label for="embedCodeInput"><strong>Embed Snippet (iframe)</strong></label>
+        <div class="sp-embed-row">
+          <input type="text" readonly id="embedCodeInput" class="sp-input" />
+          <button type="button" class="sp-btn sp-btn-secondary" id="copyEmbedBtn">Copy</button>
+        </div>
       </div>
     </div>
 
@@ -114,6 +125,24 @@ const { heading = 'SpinPick Wheel Spinner' } = Astro.props;
   let lastWinnerIndex = -1;
 
   function loadInitialEntries() {
+    const arena = document.getElementById('wheelArena');
+    const qs = new URLSearchParams(window.location.search);
+    const sharedName = qs.get('name') || arena?.getAttribute('data-preset-name') || '';
+    if (sharedName) {
+      const ogTitle = `${sharedName} — Spin the wheel`;
+      document.title = `${ogTitle} | SpinPick`;
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content', ogTitle);
+    }
+
+    const qEntries = qs.get('entries');
+    if (qEntries) {
+      const parsed = qEntries.split(/[|,]/).map((s) => s.trim()).filter(Boolean);
+      if (parsed.length) {
+        entries = parsed;
+        return;
+      }
+    }
+
     const hash = window.location.hash;
     if (hash.startsWith('#entries=')) {
       try {
@@ -125,6 +154,18 @@ const { heading = 'SpinPick Wheel Spinner' } = Astro.props;
         }
       } catch {}
     }
+
+    const rawDefault = arena?.getAttribute('data-default-entries');
+    if (rawDefault) {
+      try {
+        const parsedDefault = JSON.parse(rawDefault);
+        if (Array.isArray(parsedDefault) && parsedDefault.length) {
+          entries = parsedDefault;
+          return;
+        }
+      } catch {}
+    }
+
     try {
       const saved = localStorage.getItem('sp_wheel_entries');
       if (saved) {
@@ -285,15 +326,36 @@ const { heading = 'SpinPick Wheel Spinner' } = Astro.props;
   });
 
   document.getElementById('shareUrlBtn')?.addEventListener('click', async () => {
+    const arena = document.getElementById('wheelArena');
+    const name = arena?.getAttribute('data-preset-name') || '';
     const encoded = encodeURIComponent(entries.join('|'));
-    const url = `${window.location.origin}${window.location.pathname}#entries=${encoded}`;
-    window.history.replaceState(null, '', `#entries=${encoded}`);
+    const nameParam = name ? `?name=${encodeURIComponent(name)}` : '';
+    const url = `${window.location.origin}${window.location.pathname}${nameParam}#entries=${encoded}`;
+    window.history.replaceState(null, '', `${nameParam}#entries=${encoded}`);
     try {
       await navigator.clipboard.writeText(url);
       if (shareStatus) shareStatus.textContent = 'Share link copied to clipboard.';
     } catch {
       if (shareStatus) shareStatus.textContent = 'URL hash updated — copy from your address bar.';
     }
+  });
+
+  document.getElementById('embedWheelBtn')?.addEventListener('click', () => {
+    const box = document.getElementById('embedCodeBox');
+    const inp = document.getElementById('embedCodeInput') as HTMLInputElement | null;
+    if (!box || !inp) return;
+    const encoded = encodeURIComponent(entries.join('|'));
+    inp.value = `<iframe src="https://spinpick-app.pages.dev/embed/wheel/?entries=${encoded}" width="100%" height="520" style="border:0;border-radius:16px;" loading="lazy" title="SpinPick Wheel"></iframe>`;
+    box.hidden = !box.hidden;
+  });
+
+  document.getElementById('copyEmbedBtn')?.addEventListener('click', async () => {
+    const inp = document.getElementById('embedCodeInput') as HTMLInputElement | null;
+    if (!inp) return;
+    try {
+      await navigator.clipboard.writeText(inp.value);
+      if (shareStatus) shareStatus.textContent = 'Embed iframe snippet copied.';
+    } catch {}
   });
 
   document.getElementById('fullscreenBtn')?.addEventListener('click', () => {
@@ -525,5 +587,19 @@ const { heading = 'SpinPick Wheel Spinner' } = Astro.props;
     font-size: 0.8rem;
     color: var(--secondary);
     min-height: 1.1em;
+  }
+  .sp-embed-box {
+    width: 100%;
+    margin-top: 0.75rem;
+    padding: 0.85rem;
+    background: var(--surface-container-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-md);
+  }
+  .sp-embed-box[hidden] { display: none; }
+  .sp-embed-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.45rem;
   }
 </style>

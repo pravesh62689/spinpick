@@ -82,7 +82,15 @@ test('Legal pages and SEO endpoints respond cleanly', async ({ page, request }) 
 
   const sm0 = await request.get('/sitemap-0.xml');
   expect(sm0.status()).toBe(200);
-  expect(await sm0.text()).toContain('/tools/wheel-spinner/');
+  const smText = await sm0.text();
+  expect(smText).toContain('/tools/wheel-spinner/');
+  expect(smText).toContain('/wheels/yes-no/');
+  expect(smText).not.toContain('/embed/wheel');
+
+  const embedRes = await page.goto('/embed/wheel/?entries=Pizza|Tacos', { waitUntil: 'networkidle' });
+  expect(embedRes?.status()).toBe(200);
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(1);
+  await expect(page.locator('a[href="https://spinpick-app.pages.dev/tools/wheel-spinner/"]')).toHaveCount(1);
 });
 
 test('Live smoke: Adsterra banners load on home/tools and popunder fires only after first result', async ({ page }) => {

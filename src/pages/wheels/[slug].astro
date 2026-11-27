@@ -1,0 +1,101 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WheelWidget from '../../components/WheelWidget.astro';
+import AdsterraUnit from '../../components/AdsterraUnit.astro';
+import { WHEEL_PRESETS, type WheelPresetPage } from '../../data/wheelPresets';
+
+export function getStaticPaths() {
+  return WHEEL_PRESETS.map((preset) => ({
+    params: { slug: preset.slug },
+    props: { preset },
+  }));
+}
+
+interface Props {
+  preset: WheelPresetPage;
+}
+
+const { preset } = Astro.props;
+const url = `https://spinpick-app.pages.dev/wheels/${preset.slug}/`;
+const others = WHEEL_PRESETS.filter((p) => p.slug !== preset.slug);
+const jsonLd = [
+  {
+    '@type': 'WebApplication',
+    name: preset.title,
+    url,
+    description: preset.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick-app.pages.dev/' },
+      { '@type': 'ListItem', position: 2, name: preset.name, item: url },
+    ],
+  },
+];
+---
+<Layout title={preset.title} description={preset.description} pageTitleFull={true} jsonLd={jsonLd}>
+  <div class="sp-tool-head">
+    <h1>{preset.title}</h1>
+    <p>{preset.description}</p>
+  </div>
+
+  <WheelWidget heading={preset.name} defaultEntries={preset.entries} presetName={preset.name} />
+
+  <section class="sp-wheel-guide">
+    <AdsterraUnit unit="728x90" />
+    <AdsterraUnit unit="320x50" />
+
+    <div class="sp-doc-block sp-card">
+      <h2>{preset.guideTitle}</h2>
+      {preset.guideParagraphs.map((p) => <p>{p}</p>)}
+    </div>
+
+    <AdsterraUnit unit="native" />
+    <AdsterraUnit unit="300x250" />
+
+    <div class="sp-doc-block sp-card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="sp-faq-list">
+        {preset.faq.map((f) => (
+          <details class="sp-faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <div class="sp-doc-block">
+      <h2>More Preset Wheels</h2>
+      <div class="sp-grid-tools">
+        {others.map((o) => (
+          <a href={`/wheels/${o.slug}/`} class="sp-card sp-rel-card">
+            <h3>{o.title}</h3>
+            <p>{o.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .sp-tool-head { margin-bottom: 1.25rem; }
+  .sp-tool-head h1 { margin: 0 0 0.35rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  .sp-tool-head p { margin: 0; color: var(--on-surface-variant); }
+  .sp-wheel-guide { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .sp-doc-block { padding: 1.5rem; }
+  .sp-doc-block h2 { margin: 0 0 0.85rem; font-size: 1.35rem; }
+  .sp-doc-block p { color: var(--on-surface-variant); line-height: 1.65; }
+  .sp-faq-list { display: flex; flex-direction: column; gap: 0.75rem; }
+  .sp-faq-item { background: var(--surface-container-low); border-radius: var(--radius-md); padding: 0.85rem 1rem; }
+  .sp-faq-item summary { font-weight: 700; cursor: pointer; }
+  .sp-faq-item p { margin: 0.5rem 0 0; }
+  .sp-rel-card { padding: 1.25rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .sp-rel-card h3 { margin: 0; font-size: 1.05rem; }
+  .sp-rel-card p { margin: 0; font-size: 0.875rem; color: var(--on-surface-variant); }
+</style>

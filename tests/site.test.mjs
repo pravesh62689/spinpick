@@ -31,7 +31,7 @@ test('All 9 tool pages and legal pages exist', () => {
   for (const slug of TOOL_SLUGS) {
     assert.ok(fs.existsSync(path.join(rootDir, `src/pages/tools/${slug}.astro`)), `Missing tool ${slug}`);
   }
-  for (const page of ['about.astro', 'contact.astro', 'privacy.astro', 'terms.astro', 'disclaimer.astro', '404.astro']) {
+  for (const page of ['about.astro', 'contact.astro', 'privacy.astro', 'terms.astro', 'disclaimer.astro', '404.astro', 'embed/wheel.astro', 'wheels/[slug].astro']) {
     assert.ok(fs.existsSync(path.join(rootDir, `src/pages/${page}`)), `Missing ${page}`);
   }
 });

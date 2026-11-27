@@ -41,6 +41,12 @@
       "width": 728,
       "height": 90,
       "src": "https://bauval.org/22/3d7ea59072396695893e0fa3ba22d776"
+    },
+    "socialbar": {
+      "id": "",
+      "name": "SpinPick_SocialBar_1",
+      "enabled": false,
+      "src": ""
     }
   },
   "networks": {

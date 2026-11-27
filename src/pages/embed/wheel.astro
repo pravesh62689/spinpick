@@ -1,0 +1,114 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embedded Wheel — SpinPick</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    body { padding: 0.75rem; background: var(--surface); color: var(--on-surface); }
+    .sp-embed-wrap { max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; position: relative; }
+    .sp-embed-canvas-wrap { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+    #embedCanvas { width: 100%; height: 100%; border-radius: 9999px; cursor: pointer; box-shadow: var(--shadow-md); }
+    .sp-embed-pointer { position: absolute; top: -8px; z-index: 10; width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 22px solid var(--primary); }
+    .sp-embed-winner { font-weight: 800; font-size: 1.15rem; color: var(--primary); min-height: 1.5rem; text-align: center; }
+    .sp-embed-credit { font-size: 0.75rem; color: var(--on-surface-variant); text-decoration: none; margin-top: 0.25rem; }
+    .sp-embed-credit:hover { color: var(--primary); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="sp-embed-wrap">
+    <div class="sp-embed-canvas-wrap">
+      <div class="sp-embed-pointer" aria-hidden="true"></div>
+      <canvas id="embedCanvas" width="600" height="600" aria-label="Embedded SpinPick Wheel"></canvas>
+    </div>
+    <div class="sp-embed-winner" id="embedWinner" aria-live="polite"></div>
+    <button type="button" id="embedSpinBtn" class="sp-btn sp-btn-primary">Spin the Wheel</button>
+    <a class="sp-embed-credit" href="https://spinpick-app.pages.dev/tools/wheel-spinner/" target="_blank" rel="noopener">Made with SpinPick</a>
+  </main>
+
+  <script>
+    import { randomFloat, playWinChime } from '../../lib/random';
+
+    const COLORS = ['#5341cd', '#006b55', '#6c5ce7', '#926b15', '#4029ba', '#00896d'];
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get('entries') || '';
+    const entries = raw
+      ? raw.split(/[|,]/).map((s) => s.trim()).filter(Boolean)
+      : ['Yes', 'No', 'Maybe'];
+
+    const canvas = document.getElementById('embedCanvas') as HTMLCanvasElement | null;
+    const ctx = canvas?.getContext('2d') || null;
+    const winnerEl = document.getElementById('embedWinner');
+    const spinBtn = document.getElementById('embedSpinBtn') as HTMLButtonElement | null;
+    let angle = 0;
+    let spinning = false;
+
+    function draw() {
+      if (!canvas || !ctx) return;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 10;
+      const slice = (Math.PI * 2) / entries.length;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      entries.forEach((label, i) => {
+        const start = angle + i * slice;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, start + slice);
+        ctx.closePath();
+        ctx.fillStyle = COLORS[i % COLORS.length];
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 24px Inter, system-ui, sans-serif';
+        ctx.fillText(label.length > 14 ? `${label.slice(0, 13)}…` : label, r - 24, 8);
+        ctx.restore();
+      });
+    }
+
+    function spin() {
+      if (spinning || !entries.length) return;
+      spinning = true;
+      if (spinBtn) spinBtn.disabled = true;
+      const start = angle;
+      const delta = (5 + randomFloat() * 3) * Math.PI * 2 + randomFloat() * Math.PI * 2;
+      const t0 = performance.now();
+
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / 2800);
+        angle = start + delta * (1 - Math.pow(1 - t, 3));
+        draw();
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          spinning = false;
+          if (spinBtn) spinBtn.disabled = false;
+          const slice = (Math.PI * 2) / entries.length;
+          const norm = ((-Math.PI / 2 - angle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(norm / slice) % entries.length;
+          if (winnerEl) winnerEl.textContent = `Winner: ${entries[idx]}`;
+          playWinChime();
+        }
+      };
+      requestAnimationFrame(step);
+    }
+
+    spinBtn?.addEventListener('click', spin);
+    canvas?.addEventListener('click', spin);
+    draw();
+  </script>
+</body>
+</html>

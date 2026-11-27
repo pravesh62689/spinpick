@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import fs from 'node:fs';
 import path from 'node:path';
+import { WHEEL_PRESETS } from '../data/wheelPresets';
 
 export const GET: APIRoute = ({ site }) => {
   const origin = (site?.origin || 'https://spinpick-app.pages.dev').replace(/\/$/, '');
@@ -21,6 +22,9 @@ export const GET: APIRoute = ({ site }) => {
         routes.push(`/tools/${entry.replace(/\.astro$/, '')}/`);
       }
     }
+  }
+  for (const preset of WHEEL_PRESETS) {
+    routes.push(`/wheels/${preset.slug}/`);
   }
 
   const urls = [...new Set(routes)]
