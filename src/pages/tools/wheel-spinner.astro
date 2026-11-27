@@ -1,0 +1,42 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import WheelWidget from '../../components/WheelWidget.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import { getToolBySlug } from '../../data/tools';
+
+const tool = getToolBySlug('wheel-spinner');
+const url = 'https://spinpick.pages.dev/tools/wheel-spinner/';
+const jsonLd = [
+  {
+    '@type': 'WebApplication',
+    name: tool.name,
+    url,
+    description: tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick.pages.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools Hub', item: 'https://spinpick.pages.dev/tools/' },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: url },
+    ],
+  },
+];
+---
+<Layout title={tool.title} description={tool.description} pageTitleFull={true} jsonLd={jsonLd}>
+  <div class="sp-tool-head">
+    <h1>{tool.name}</h1>
+    <p>{tool.description}</p>
+  </div>
+  <WheelWidget heading={tool.name} />
+  <ToolArticle tool={tool} />
+</Layout>
+
+<style>
+  .sp-tool-head { margin-bottom: 1.25rem; }
+  .sp-tool-head h1 { margin: 0 0 0.35rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  .sp-tool-head p { margin: 0; color: var(--on-surface-variant); }
+</style>

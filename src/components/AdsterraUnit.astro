@@ -1,0 +1,79 @@
+---
+import adZones from '../data/adZones.json';
+import { isAdsEnabled, isExemptRoute } from '../lib/adManager';
+
+interface Props {
+  unit: '728x90' | '300x250' | '320x50';
+}
+
+const { unit } = Astro.props;
+const adsEnabled = isAdsEnabled(import.meta.env.PUBLIC_ADS_ENABLED);
+const exempt = isExemptRoute(Astro.url.pathname);
+const cfg = (adZones.units as Record<string, any>)[unit];
+const active = Boolean(adsEnabled && !exempt && cfg?.enabled && cfg?.src && cfg?.key);
+---
+{!exempt && (
+  <div
+    class={`sp-ad-slot sp-ad-${unit} ${unit === '320x50' ? 'sp-ad-sticky-mobile' : ''}`}
+    data-ad-unit={unit}
+    data-ad-active={active ? 'true' : 'false'}
+    style={`min-width: ${cfg?.width || 300}px; min-height: ${cfg?.height || 50}px;`}
+  >
+    {active && (
+      <>
+        <script is:inline define:vars={{ adKey: cfg.key, adWidth: cfg.width, adHeight: cfg.height }}>
+          atOptions = {
+            key: adKey,
+            format: 'iframe',
+            height: adHeight,
+            width: adWidth,
+            params: {}
+          };
+        </script>
+        <script data-cfasync="false" src={cfg.src}></script>
+      </>
+    )}
+  </div>
+)}
+
+<style>
+  .sp-ad-slot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1.25rem auto;
+    overflow: hidden;
+  }
+  .sp-ad-slot[data-ad-active='false'] {
+    display: none;
+  }
+  .sp-ad-728x90 {
+    max-width: 728px;
+  }
+  @media (max-width: 767px) {
+    .sp-ad-728x90 {
+      display: none !important;
+      min-width: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+    }
+  }
+  .sp-ad-320x50 {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .sp-ad-sticky-mobile[data-ad-active='true'] {
+      display: flex;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      margin: 0 auto;
+      background: var(--surface-container-lowest);
+      border-top: 1px solid var(--outline-variant);
+      padding: 4px 0;
+      min-height: 58px;
+    }
+  }
+</style>

@@ -1,0 +1,98 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import { getToolBySlug } from '../../data/tools';
+
+const tool = getToolBySlug('coin-flip');
+const url = 'https://spinpick.pages.dev/tools/coin-flip/';
+const jsonLd = [
+  {
+    '@type': 'WebApplication',
+    name: tool.name,
+    url,
+    description: tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick.pages.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools Hub', item: 'https://spinpick.pages.dev/tools/' },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: url },
+    ],
+  },
+];
+---
+<Layout title={tool.title} description={tool.description} pageTitleFull={true} jsonLd={jsonLd}>
+  <div class="sp-tool-head">
+    <h1>{tool.name}</h1>
+    <p>{tool.description}</p>
+  </div>
+
+  <section class="sp-card-soft sp-coin-stage">
+    <div class="sp-coin-disc" id="coinDisc" aria-live="polite">HEADS</div>
+
+    <div class="sp-coin-btns">
+      <button type="button" id="flipCoinBtn" class="sp-btn sp-btn-primary">Flip Coin</button>
+      <button type="button" id="resetCoinBtn" class="sp-btn sp-btn-secondary">Reset Stats</button>
+    </div>
+
+    <div class="sp-coin-stats">
+      <span class="sp-pill">Heads: <strong id="headsCount">0</strong></span>
+      <span class="sp-pill">Tails: <strong id="tailsCount">0</strong></span>
+      <span class="sp-pill">Total Flips: <strong id="totalFlips">0</strong></span>
+    </div>
+  </section>
+
+  <ToolArticle tool={tool} />
+</Layout>
+
+<script>
+  import { randomInt, playTone } from '../../lib/random';
+  import { triggerPopunderAfterResult } from '../../lib/adManager';
+
+  const disc = document.getElementById('coinDisc');
+  let heads = 0;
+  let tails = 0;
+
+  function flip() {
+    const isHeads = randomInt(0, 1) === 0;
+    if (isHeads) heads += 1;
+    else tails += 1;
+
+    if (disc) {
+      disc.classList.remove('heads', 'tails', 'flipping');
+      void disc.offsetWidth;
+      disc.classList.add(isHeads ? 'heads' : 'tails', 'flipping');
+      disc.textContent = isHeads ? 'HEADS' : 'TAILS';
+    }
+    document.getElementById('headsCount')!.textContent = String(heads);
+    document.getElementById('tailsCount')!.textContent = String(tails);
+    document.getElementById('totalFlips')!.textContent = String(heads + tails);
+    playTone(isHeads ? 620 : 480, 80, 'sine', 0.06);
+    triggerPopunderAfterResult(window.location.pathname);
+  }
+
+  document.getElementById('flipCoinBtn')?.addEventListener('click', flip);
+  document.getElementById('resetCoinBtn')?.addEventListener('click', () => {
+    heads = 0;
+    tails = 0;
+    document.getElementById('headsCount')!.textContent = '0';
+    document.getElementById('tailsCount')!.textContent = '0';
+    document.getElementById('totalFlips')!.textContent = '0';
+  });
+</script>
+
+<style>
+  .sp-tool-head { margin-bottom: 1.25rem; }
+  .sp-tool-head h1 { margin: 0 0 0.35rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  .sp-tool-head p { margin: 0; color: var(--on-surface-variant); }
+  .sp-coin-stage { padding: 2rem 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+  .sp-coin-disc { width: 10.5rem; height: 10.5rem; border-radius: 9999px; background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; letter-spacing: 0.04em; box-shadow: var(--shadow-md); border: 6px solid var(--primary-fixed); transition: transform 0.35s ease; }
+  .sp-coin-disc.tails { background: var(--secondary); border-color: var(--secondary-fixed); }
+  .sp-coin-disc.flipping { transform: rotateY(360deg) scale(1.06); }
+  .sp-coin-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .sp-coin-stats { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+</style>

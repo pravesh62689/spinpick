@@ -1,0 +1,147 @@
+---
+import Icon from './Icon.astro';
+import { TOOLS } from '../data/tools';
+
+const currentPath = Astro.url.pathname;
+const toolSlugs = TOOLS.map((t) => `/tools/${t.slug}/`);
+---
+<header class="sp-header">
+  <div class="sp-container sp-header-inner">
+    <div class="sp-header-left">
+      <a href="/" class="sp-logo" aria-label="SpinPick Home">
+        <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#5341cd" />
+          <path d="M32 32 L32 2 A30 30 0 0 1 62 32 Z" fill="#6c5ce7" />
+          <path d="M32 32 L62 32 A30 30 0 0 1 32 62 Z" fill="#006b55" />
+          <path d="M32 32 L32 62 A30 30 0 0 1 2 32 Z" fill="#f0bf63" />
+          <circle cx="32" cy="32" r="9" fill="#ffffff" />
+          <circle cx="32" cy="32" r="4" fill="#5341cd" />
+        </svg>
+        <span class="sp-logo-text">SpinPick</span>
+      </a>
+      <nav class="sp-nav" aria-label="Primary navigation">
+        <a href="/tools/" class={currentPath.startsWith('/tools') && currentPath === '/tools/' ? 'active' : ''}>Tools Hub</a>
+        <a href="/tools/wheel-spinner/" class={currentPath.includes('wheel-spinner') ? 'active' : ''}>Wheel Spinner</a>
+        <a href="/tools/name-picker/" class={currentPath.includes('name-picker') ? 'active' : ''}>Name Picker</a>
+        <a href="/tools/team-generator/" class={currentPath.includes('team-generator') ? 'active' : ''}>Team Generator</a>
+        <a href="/about/" class={currentPath.startsWith('/about') ? 'active' : ''}>About</a>
+      </nav>
+    </div>
+
+    <div class="sp-header-right">
+      <button type="button" id="randomToolBtn" class="sp-btn sp-btn-mint sp-random-btn">
+        <Icon name="shuffle" size={16} />
+        <span>Random Tool</span>
+      </button>
+      <button type="button" id="themeToggleBtn" class="sp-theme-btn" aria-label="Toggle Light/Dark Mode" title="Toggle theme">
+        <span class="theme-icon-sun"><Icon name="sun" size={18} /></span>
+        <span class="theme-icon-moon"><Icon name="moon" size={18} /></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline define:vars={{ toolSlugs }}>
+  (function () {
+    const themeBtn = document.getElementById('themeToggleBtn');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('sp_theme', isDark ? 'dark' : 'light'); } catch {}
+      });
+    }
+    const randBtn = document.getElementById('randomToolBtn');
+    if (randBtn) {
+      randBtn.addEventListener('click', function () {
+        const arr = new Uint32Array(1);
+        crypto.getRandomValues(arr);
+        const target = toolSlugs[arr[0] % toolSlugs.length] || '/tools/wheel-spinner/';
+        window.location.href = target;
+      });
+    }
+  })();
+</script>
+
+<style>
+  .sp-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  .sp-header-inner {
+    height: 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .sp-header-left {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .sp-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--primary);
+  }
+  .sp-nav {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  @media (min-width: 900px) {
+    .sp-nav {
+      display: flex;
+    }
+  }
+  .sp-nav a {
+    text-decoration: none;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .sp-nav a:hover {
+    background: var(--surface-container);
+    color: var(--on-surface);
+  }
+  .sp-nav a.active {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+  .sp-header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .sp-theme-btn {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-container);
+    color: var(--on-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .theme-icon-sun { display: none; }
+  .theme-icon-moon { display: inline-flex; }
+  :global(html.dark) .theme-icon-sun { display: inline-flex; }
+  :global(html.dark) .theme-icon-moon { display: none; }
+  @media (max-width: 480px) {
+    .sp-random-btn span { display: none; }
+    .sp-random-btn { padding: 0.5rem 0.65rem; }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Privacy Policy"
+  description="SpinPick Privacy Policy covering local browser storage, Adsterra, Clickadu, Cloudflare Web Analytics, and cookies."
+>
+  <article class="sp-legal-page sp-card">
+    <h1>Privacy Policy</h1>
+    <p><strong>Effective Date:</strong> November 28, 2026</p>
+    <h2>1. Local-Only Tool Execution</h2>
+    <p>
+      All SpinPick tools (Wheel Spinner, Name Picker, Team Generator, Random Number, Yes/No Wheel, Dice Roller, Coin Flip, Random Letter, and Countdown Timer) execute strictly in your browser. Participant names, wheel entries, and timer settings are never uploaded to SpinPick servers.
+    </p>
+    <h2>2. LocalStorage &amp; URL Hash State</h2>
+    <p>
+      SpinPick uses browser <code>localStorage</code> solely to remember your wheel entries, light/dark theme preference, and popunder frequency cap (1 per 24 hours). Shared links encode entries into the URL fragment (<code>#entries=...</code>), which stays client-side.
+    </p>
+    <h2>3. Advertising &amp; Cookies (Adsterra &amp; Clickadu)</h2>
+    <p>
+      To keep SpinPick free, tool pages may display ads served by third-party networks including <strong>Adsterra</strong> and <strong>Clickadu</strong>. These partners may use cookies, local storage, or device identifiers to deliver and frequency-cap ads, measure impressions, and prevent fraud according to their respective privacy policies. Legal and informational pages (<code>/privacy/</code>, <code>/terms/</code>, <code>/disclaimer/</code>, <code>/about/</code>, <code>/contact/</code>) do not load ads.
+    </p>
+    <h2>4. Analytics</h2>
+    <p>
+      We may use privacy-preserving aggregate traffic metrics via <strong>Cloudflare Web Analytics</strong>, which does not track individual users across sites.
+    </p>
+    <h2>5. Contact</h2>
+    <p>Questions about privacy? Email <a href="mailto:praveshrathore2002@gmail.com">praveshrathore2002@gmail.com</a>.</p>
+  </article>
+</Layout>
+
+<style>
+  .sp-legal-page { padding: 2rem; max-width: 820px; margin: 0 auto; }
+  .sp-legal-page h1 { margin: 0 0 1rem; font-size: 2rem; }
+  .sp-legal-page h2 { margin: 1.5rem 0 0.5rem; font-size: 1.2rem; }
+  .sp-legal-page p { color: var(--on-surface-variant); line-height: 1.65; }
+</style>

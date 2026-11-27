@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#f4fafd","tertiary":"#755300","primary-fixed-dim":"#c6bfff","surface-dim":"#d4dbdd","inverse-surface":"#2b3234","on-primary-fixed-variant":"#4029ba","on-primary":"#ffffff","on-tertiary-fixed":"#271900","on-secondary-fixed":"#002018","on-background":"#161d1f","surface-bright":"#f4fafd","inverse-on-surface":"#ebf2f4","tertiary-fixed-dim":"#f0bf63","on-secondary":"#ffffff","on-error-container":"#93000a","primary-fixed":"#e4dfff","tertiary-fixed":"#ffdea7","on-primary-container":"#faf6ff","secondary-container":"#6dfad2","on-tertiary-fixed-variant":"#5e4200","surface-container-highest":"#dde4e6","surface-container-lowest":"#ffffff","inverse-primary":"#c6bfff","outline":"#787586","secondary":"#006b55","secondary-fixed-dim":"#4bddb7","error":"#ba1a1a","on-tertiary-container":"#fff6ee","tertiary-container":"#926b15","on-surface-variant":"#474554","on-primary-fixed":"#160066","error-container":"#ffdad6","on-secondary-fixed-variant":"#005140","primary-container":"#6c5ce7","background":"#f4fafd","outline-variant":"#c8c4d7","surface-variant":"#dde4e6","primary":"#5341cd","on-tertiary":"#ffffff","surface-container-low":"#eef5f7","surface-container":"#e8eff1","on-surface":"#161d1f","surface-tint":"#5847d2","on-error":"#ffffff","on-secondary-container":"#00725b","secondary-fixed":"#6dfad2","surface-container-high":"#e2e9ec"},borderRadius:{"DEFAULT":"1rem","lg":"2rem","xl":"3rem","full":"9999px"},spacing:{"margin-md":"2rem","space-sm":"0.75rem","space-xl":"2rem","space-2xs":"0.25rem","margin-lg":"3rem","space-md":"1rem","space-xs":"0.5rem","margin":"1rem","gutter-lg":"2rem","space-2xl":"3rem","gutter":"1rem","space-lg":"1.5rem","gutter-md":"1.5rem"},fontFamily:{"headline-md":["Inter"],"body-md":["Inter"],"display-hero-mobile":["Inter"],"display-hero":["Inter"],"numeric-display":["Inter"],"headline-lg-mobile":["Inter"],"label-lg":["Inter"],"headline-lg":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"],"body-lg":["Inter"]},fontSize:{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"800"}],"display-hero":["56px",{"lineHeight":"64px","letterSpacing":"-0.03em","fontWeight":"800"}],"numeric-display":["48px",{"lineHeight":"52px","letterSpacing":"-0.03em","fontWeight":"800"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1280px] mx-auto px-margin-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-xs" data-path="tools-hub" href="#"><img alt="SpinPick Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBit2eqgouwC990mD6Xf2JaxUqfbUTpd6_R2POCE-7UG0t7WxoVMRsQpMF0bOI4SBRyAgWGzePrjOOMkUhHY1zyG1OLZCg72X_S3P_qjyytBmE5ZCjl0ixGzt2uFloODiCE6fIFVwRXjFIvo0a7e6WCPE5-JD13mpI9rXA9ZwF1gnx-YOxYQ3YJYpCcONn96gjh2_aUryfmfPBwohGIshTEvPrNidTqqiQHzeCeCQbXag"/><span class="font-headline-sm text-headline-sm text-primary">SpinPick</span></a><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-space-md py-space-xs"><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="tools-hub" href="#">Tools Hub</a><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="classrooms-teachers" href="#">Classrooms & Teachers</a><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="streamers" href="#">Streamers</a><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="team-picker" href="#">Team Picker</a><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="about" href="#">About</a></nav></div><div class="flex items-center gap-space-sm"><a class="inline-flex items-center gap-space-2xs px-space-md py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_2px_4px_rgba(45,52,54,0.04)] hover:scale-105 active:translate-y-[2px] transition-transform" data-path="random-tool" href="#"><span class="material-symbols-outlined text-[18px]">casino</span><span>Random Tool</span></a><button aria-label="Toggle Light/Dark Mode" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Interactive Spinner & Controller Arena -->
+<section class="max-w-[1280px] w-full mx-auto px-margin md:px-margin-md lg:px-margin-lg pt-space-lg pb-space-2xl">
+<!-- Tactile Mode Badge & Realtime Metrics Bar -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-lg">
+<div class="inline-flex items-center gap-space-xs bg-surface-container px-space-md py-space-2xs rounded-full">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md text-label-md text-on-surface">Client-Side Pseudo-Random Engine v2.4</span>
+<span class="text-on-surface-variant font-label-md text-label-md">• Zero Server Latency</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container-high px-space-sm py-space-2xs rounded-full">
+          Fair Mode: <strong class="text-primary font-label-md text-label-md">Active</strong>
+</span>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-space-sm py-space-2xs rounded-full">
+          Total Spins: <span class="text-on-surface font-label-md text-label-md" id="spin-counter-global">1,429,812</span>
+</span>
+</div>
+</div>
+<!-- Main Tool Canvas (2 Column Desktop: 7 cols Canvas / 5 cols Controls) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+<!-- LEFT: Wheel Interactive Arena (7 cols) -->
+<div class="lg:col-span-7 flex flex-col items-center bg-surface-container-low rounded-xl p-space-md sm:p-space-xl relative shadow-md">
+<!-- Live Result Banner (Hidden initially, pops on win) -->
+<div class="hidden absolute top-space-md left-space-md right-space-md z-30 bg-secondary text-on-secondary px-space-lg py-space-sm rounded-lg shadow-xl flex items-center justify-between transform transition-all duration-300" id="result-banner">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+<div>
+<p class="font-label-md text-label-md uppercase tracking-wider opacity-90">Selected Pick!</p>
+<h3 class="font-headline-md text-headline-md font-bold" id="winner-name">Emma Watson</h3>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-on-secondary/20 hover:bg-on-secondary/30 flex items-center justify-center text-on-secondary transition-colors" id="dismiss-banner-btn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Wheel Canvas Container -->
+<div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center my-space-sm">
+<!-- Top Arrow Pointer -->
+<div class="absolute -top-3 z-20 flex flex-col items-center filter drop-shadow-[0_4px_6px_rgba(0,0,0,0.18)]">
+<div class="w-0 h-0 border-l-[18px] border-l-transparent border-r-[18px] border-r-transparent border-t-[28px] border-t-primary"></div>
+<div class="w-3 h-3 rounded-full bg-primary-fixed -mt-1 shadow-inner"></div>
+</div>
+<!-- The Wheel Canvas (Vanilla Canvas rendering smooth SVG-style segments) -->
+<canvas class="w-full h-full rounded-full cursor-pointer transition-transform ease-out" height="800" id="wheelCanvas" width="800"></canvas>
+<!-- Tactile Center Hub -->
+<button aria-label="Spin Wheel Center Hub" class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-surface-container-lowest shadow-[0_6px_16px_rgba(83,65,205,0.25)] flex flex-col items-center justify-center z-10 transition-transform active:scale-95 group hover:scale-105" id="hubSpinBtn">
+<span class="material-symbols-outlined text-primary text-[28px] group-hover:rotate-180 transition-transform duration-500">sync</span>
+<span class="font-label-md text-label-md text-primary font-bold tracking-tight mt-[-2px]">SPIN</span>
+</button>
+</div>
+<!-- Big Tactile Spin Button -->
+<div class="w-full max-w-[440px] mt-space-md flex flex-col items-center">
+<button class="w-full py-space-md sm:py-space-lg px-space-xl rounded-full bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm uppercase tracking-wide flex items-center justify-center gap-space-sm shadow-[0_6px_0_#4029ba] hover:shadow-[0_4px_0_#4029ba] hover:translate-y-[2px] active:translate-y-[6px] active:shadow-none transition-all duration-150" id="mainSpinBtn">
+<span class="material-symbols-outlined text-[24px]">bolt</span>
+<span>SPIN THE WHEEL ⚡</span>
+</button>
+<span class="font-label-md text-label-md text-on-surface-variant mt-space-xs flex items-center gap-space-2xs">
+<span class="material-symbols-outlined text-[14px]">keyboard</span> Press <kbd class="px-space-2xs py-[2px] bg-surface-container-highest rounded text-on-surface text-[11px] font-mono">Spacebar</kbd> or click anywhere to spin
+          </span>
+</div>
+<!-- Utility Action Strip -->
+<div class="w-full mt-space-lg pt-space-md bg-surface-container-lowest/80 rounded-lg p-space-sm flex flex-wrap items-center justify-center gap-space-xs sm:gap-space-sm">
+<button class="flex items-center gap-space-2xs px-space-sm py-space-xs rounded-full bg-surface hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors active:scale-95" id="shuffleBtn">
+<span class="material-symbols-outlined text-[16px] text-primary">shuffle</span>
+<span>Shuffle</span>
+</button>
+<button class="flex items-center gap-space-2xs px-space-sm py-space-xs rounded-full bg-surface hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors active:scale-95" id="sortBtn">
+<span class="material-symbols-outlined text-[16px] text-primary">sort_by_alpha</span>
+<span>Sort A-Z</span>
+</button>
+<label class="flex items-center gap-space-2xs px-space-sm py-space-xs rounded-full bg-surface hover:bg-surface-container cursor-pointer select-none text-on-surface font-label-md text-label-md transition-colors">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary" id="removeWinnerCheck" type="checkbox"/>
+<span>Remove Winner</span>
+</label>
+<button class="flex items-center gap-space-2xs px-space-sm py-space-xs rounded-full bg-surface hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" id="soundToggleBtn">
+<span class="material-symbols-outlined text-[16px] text-secondary" id="soundIcon">volume_up</span>
+<span id="soundLabel">Sound FX ON</span>
+</button>
+<button class="flex items-center gap-space-2xs px-space-sm py-space-xs rounded-full bg-surface hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" id="fullscreenBtn">
+<span class="material-symbols-outlined text-[16px]">fullscreen</span>
+<span>Fullscreen</span>
+</button>
+</div>
+</div>
+<!-- RIGHT: Editable Entries List Panel (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Header with Counter Pill -->
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">format_list_bulleted</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Entries List</h2>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-space-sm py-space-2xs rounded-full font-label-md text-label-md font-bold" id="entryCounter">
+              8 Entries Active
+            </span>
+</div>
+<!-- Quick Preset Chips -->
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-space-2xs">Quick Presets:</span>
+<div class="flex flex-wrap gap-space-2xs" id="presetPills">
+<button class="preset-pill px-space-sm py-space-2xs rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-md text-label-md transition-all" data-preset="students">Student Names</button>
+<button class="preset-pill px-space-sm py-space-2xs rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-md text-label-md transition-all" data-preset="lunch">Lunch Spots</button>
+<button class="preset-pill px-space-sm py-space-2xs rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-md text-label-md transition-all" data-preset="yesno">Yes / No / Maybe</button>
+<button class="preset-pill px-space-sm py-space-2xs rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-md text-label-md transition-all" data-preset="numbers">Numbers 1-10</button>
+<button class="preset-pill px-space-sm py-space-2xs rounded-full bg-surface-container-high hover:bg-primary-fixed hover:text-on-primary-fixed text-on-surface-variant font-label-md text-label-md transition-all" data-preset="movies">Movie Night</button>
+</div>
+</div>
+<!-- Multi-line Bulk Textarea -->
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between text-on-surface-variant font-label-md text-label-md">
+<span>Edit names (one per line)</span>
+<button class="text-error hover:underline" id="clearAllBtn">Clear All</button>
+</div>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-inner resize-y leading-relaxed" id="entriesTextarea" placeholder="Type or paste items here..." rows="8"></textarea>
+</div>
+<!-- Action Buttons (Save List / Share List) -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<button class="flex items-center justify-center gap-space-xs py-space-sm px-space-md rounded-full bg-surface hover:bg-surface-container text-on-surface font-label-lg text-label-lg shadow-sm transition-all active:translate-y-[2px]" id="saveListBtn">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Save Wheel</span>
+</button>
+<button class="flex items-center justify-center gap-space-xs py-space-sm px-space-md rounded-full bg-surface hover:bg-surface-container text-on-surface font-label-lg text-label-lg shadow-sm transition-all active:translate-y-[2px]" id="shareListBtn">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share Link</span>
+</button>
+</div>
+<div class="hidden p-space-xs rounded bg-secondary-container text-on-secondary-container font-label-md text-label-md text-center" id="saveToast">
+            Link copied to clipboard! Wheel configuration saved.
+          </div>
+</div>
+<!-- Utility Sidebar Quick Card -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Need to split into groups?</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Send current list to Team Generator</p>
+</div>
+</div>
+<button class="px-space-md py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors" id="transferTeamsBtn">
+            Team Split
+          </button>
+</div>
+</div>
+</div>
+<!-- RESERVED LEADERBOARD AD SLOT (728x90) -->
+<!-- Safe separation from action buttons to prevent accidental clicks -->
+<div class="w-full flex flex-col items-center justify-center my-space-2xl">
+<div class="w-full max-w-[728px] h-[90px] bg-surface-container-low rounded-lg p-2 flex flex-col justify-between relative overflow-hidden shadow-inner">
+<div class="flex items-center justify-between w-full">
+<span class="text-[10px] tracking-wider uppercase font-semibold text-outline px-1.5 py-0.5 rounded bg-surface-container-high">Sponsor Advertisement</span>
+<span class="text-[10px] text-outline">728 x 90</span>
+</div>
+<div class="flex items-center justify-around text-center w-full px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-primary-fixed-dim flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="text-left">
+<p class="font-label-md text-label-md text-on-surface">Engage Your Audience with Fast Polls</p>
+<p class="text-[12px] text-on-surface-variant">Built for hybrid teachers & live streaming channels</p>
+</div>
+</div>
+<span class="px-space-md py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md">Learn More</span>
+</div>
+<div class="h-1 w-full bg-gradient-to-r from-primary via-secondary to-tertiary-fixed rounded-full opacity-60"></div>
+</div>
+</div>
+</section>
+<!-- AUDIENCE USE-CASE CARDS RIBBON -->
+<section class="w-full bg-surface-container py-space-xl">
+<div class="max-w-[1280px] mx-auto px-margin md:px-margin-md lg:px-margin-lg">
+<div class="text-center max-w-xl mx-auto mb-space-lg">
+<p class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold mb-space-2xs">Instant Fairness For Every Context</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Built for High-Stakes Micro Decisions</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Use Case 1: Teachers -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">school</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">For Teachers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Cold-call students fairly, assign classroom roles, and run pop-quiz pickers with zero student complaints.</p>
+<div class="mt-auto pt-space-xs">
+<span class="inline-flex items-center text-primary font-label-md text-label-md">No duplicate bias →</span>
+</div>
+</div>
+<!-- Use Case 2: Streamers -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[24px]">live_tv</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">For Streamers</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Twitch & YouTube chat giveaways, community challenges, subscriber raffles, and spontaneous wheel forfeits.</p>
+<div class="mt-auto pt-space-xs">
+<span class="inline-flex items-center text-secondary font-label-md text-label-md">OBS browser ready →</span>
+</div>
+</div>
+<!-- Use Case 3: Friends & Daily Dilemmas -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">restaurant</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Daily Dilemmas</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">End 30-minute debates over where to eat lunch, which Netflix movie to binge, or who does dish duty tonight.</p>
+<div class="mt-auto pt-space-xs">
+<span class="inline-flex items-center text-tertiary font-label-md text-label-md">Instant agreement →</span>
+</div>
+</div>
+<!-- Use Case 4: Remote Teams -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow flex flex-col gap-space-sm">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[24px]">diversity_3</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Remote Teams</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Pick sprint standup speakers, assign code review buddies, and balance scrum retrospectives with clean fun.</p>
+<div class="mt-auto pt-space-xs">
+<span class="inline-flex items-center text-on-surface font-label-md text-label-md">Agile friendly →</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ALL RANDOM TOOLS GRID (9 Full Featured Utility Cards) -->
+<section class="max-w-[1280px] w-full mx-auto px-margin md:px-margin-md lg:px-margin-lg py-space-2xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-sm">
+<div>
+<p class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold mb-space-2xs">The Decision Engine Arsenal</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">All Random Utilities</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">9 specialized tools optimized for speed, clarity, and tactile physics. All free, zero install, always ready.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+<!-- Tool 1: Wheel Spinner -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">palette</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Flagship</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Wheel Spinner</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Customizable color wheels for giveaways, prize drops, and animated classroom drawings.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Custom segments</span>
+<button class="px-space-md py-space-xs rounded-full bg-primary text-on-primary font-label-md text-label-md group-hover:bg-primary-container transition-colors">Launch Tool</button>
+</div>
+</div>
+<!-- Tool 2: Name Picker -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">badge</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Popular</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Name Picker</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Fair, transparent student & team selector with optional remove-on-draw toggle.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Raffle / Class</span>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md group-hover:bg-primary group-hover:text-on-primary transition-colors">Launch Tool</button>
+</div>
+</div>
+<!-- Tool 3: Team Generator -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed text-tertiary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">group_work</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Teams</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Team Generator</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Split any roster or participant list into balanced groups instantly with export to clipboard.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">2 to 32 Groups</span>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md group-hover:bg-primary group-hover:text-on-primary transition-colors">Launch Tool</button>
+</div>
+</div>
+<!-- Tool 4: Random Number -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">pin</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Core</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Random Number</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">True random integer generator with range bounds (Min/Max) and no-duplicates mode.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Min/Max limits</span>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md group-hover:bg-primary group-hover:text-on-primary transition-colors">Launch Tool</button>
+</div>
+</div>
+<!-- Tool 5: Yes / No Wheel -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">flaky</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Fast</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Yes / No Wheel</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Instant binary decider for quick dilemmas. Includes customizable 50/50 and 'Maybe' weights.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">50/50 Probability</span>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md group-hover:bg-primary group-hover:text-on-primary transition-colors">Launch Tool</button>
+</div>
+</div>
+<!-- Tool 6: Dice Roller -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">casino</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Tabletop</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Dice Roller</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Roll 1 to 6 tactile D6, D10, D12, and D20 dice with real bounce sounds and instant totals.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">D4 - D100 supported</span>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md group-hover:bg-primary group-hover:text-on-primary transition-colors">Launch Tool</button>
+</div>
+</div>
+<!-- Tool 7: Coin Flip -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed-dim text-tertiary flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">monetization_on</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Classic</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Coin Flip</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Heads or tails 3D physics flip with running streak counter and sound-matched metallic clink.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Streak Counter</span>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md group-hover:bg-primary group-hover:text-on-primary transition-colors">Launch Tool</button>
+</div>
+</div>
+<!-- Tool 8: Random Letter -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest text-on-surface flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">spellcheck</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Games</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Random Letter</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Alphabet picker for Scattergories, classroom phonics drills, and fast vocabulary icebreakers.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">A through Z</span>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md group-hover:bg-primary group-hover:text-on-primary transition-colors">Launch Tool</button>
+</div>
+</div>
+<!-- Tool 9: Countdown Timer -->
+<div class="group bg-surface-container-low rounded-xl p-space-lg shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-fixed-dim text-on-primary-fixed-variant flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">timer</span>
+</div>
+<span class="font-label-md text-label-md px-space-xs py-space-2xs rounded bg-surface-container-high text-on-surface-variant">Timer</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Countdown Timer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-2xs">Visual large-format classroom buzzer and presentation countdown timer with audible bell.</p>
+</div>
+<div class="mt-space-lg pt-space-md flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Full Screen Mode</span>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-highest text-on-surface font-label-md text-label-md group-hover:bg-primary group-hover:text-on-primary transition-colors">Launch Tool</button>
+</div>
+</div>
+</div>
+</section>
+<!-- FAST SEO & PRIVACY FEATURE HIGHLIGHT BANNER -->
+<section class="max-w-[1280px] w-full mx-auto px-margin md:px-margin-md lg:px-margin-lg pb-space-2xl">
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary shrink-0">
+<span class="material-symbols-outlined text-[28px]">verified_user</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">100% Client-Side Privacy & Zero Ads in Fullscreen</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-xl">
+            SpinPick calculates results directly in your browser using cryptographically secure Web Crypto pseudorandom algorithms. Your student names and private raffle lists never leave your device.
+          </p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md shrink-0">
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md">No Sign-up Needed</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md">Forever Free</span>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-label-md text-label-md">Fair & Unbiased</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function() {
+    // Initial sample dataset
+    let entries = [
+      'Emma Watson',
+      'Liam Smith',
+      'Olivia Davis',
+      'Noah Brown',
+      'Sophia Wilson',
+      'James Taylor',
+      'Ava Anderson',
+      'Lucas Martin'
+    ];
+
+    const segmentColors = [
+      '#6C5CE7', // Electric Purple
+      '#00B894', // Accent Mint
+      '#FDCB6E', // Warm Golden
+      '#FF7675', // Coral Red
+      '#0984E3', // Sky Blue
+      '#E17055', // Terra Cotta
+      '#a29bfe', // Soft Lavender
+      '#00cec9'  // Bright Teal
+    ];
+
+    const presets = {
+      students: ['Emma Watson', 'Liam Smith', 'Olivia Davis', 'Noah Brown', 'Sophia Wilson', 'James Taylor', 'Ava Anderson', 'Lucas Martin'],
+      lunch: ['Tacos & Burritos', 'Artisan Pizza', 'Sushi Bowl', 'Ramen House', 'Mediterranean Salad', 'Thai Curry', 'Gourmet Burgers', 'Bagel Deli'],
+      yesno: ['YES', 'NO', 'MAYBE', 'DEFINITELY YES', 'TRY AGAIN', 'ABSOLUTELY NOT'],
+      numbers: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+      movies: ['Sci-Fi Thriller', 'Classic Comedy', 'Action Blockbuster', 'Mystery Whodunit', 'Animated Feature', 'Indie Drama']
+    };
+
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const textarea = document.getElementById('entriesTextarea');
+    const counterBadge = document.getElementById('entryCounter');
+    const mainSpinBtn = document.getElementById('mainSpinBtn');
+    const hubSpinBtn = document.getElementById('hubSpinBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const sortBtn = document.getElementById('sortBtn');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const resultBanner = document.getElementById('resultBanner');
+    const winnerNameEl = document.getElementById('winnerName');
+    const dismissBannerBtn = document.getElementById('dismissBannerBtn');
+    const removeWinnerCheck = document.getElementById('removeWinnerCheck');
+    const shareListBtn = document.getElementById('shareListBtn');
+    const saveListBtn = document.getElementById('saveListBtn');
+    const saveToast = document.getElementById('saveToast');
+    const presetPills = document.querySelectorAll('.preset-pill');
+
+    let currentRotation = 0;
+    let isSpinning = false;
+    let soundEnabled = true;
+
+    // Web Audio Synthesizer for tactile click sound
+    let audioCtx = null;
+    function playTick() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.03);
+        gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.03);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.03);
+      } catch (e) {}
+    }
+
+    function playWinSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [440, 554.37, 659.25, 880];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.08);
+          gain.gain.setValueAtTime(0.2, audioCtx.currentTime + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + idx * 0.08);
+          osc.stop(audioCtx.currentTime + idx * 0.08 + 0.4);
+        });
+      } catch (e) {}
+    }
+
+    // Populate initial text
+    function syncTextarea() {
+      textarea.value = entries.join('\n');
+      counterBadge.innerText = `${entries.length} Entries Active`;
+    }
+
+    // Draw Wheel On Canvas
+    function drawWheel() {
+      const numSegments = entries.length;
+      const width = canvas.width;
+      const height = canvas.height;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radius = width / 2 - 20;
+
+      ctx.clearRect(0, 0, width, height);
+
+      if (numSegments === 0) {
+        // Empty state
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+        ctx.fillStyle = '#dde4e6';
+        ctx.fill();
+        ctx.fillStyle = '#474554';
+        ctx.font = 'bold 28px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('No Entries Added', centerX, centerY);
+        return;
+      }
+
+      const anglePerSegment = (2 * Math.PI) / numSegments;
+
+      for (let i = 0; i < numSegments; i++) {
+        const segAngle = i * anglePerSegment + currentRotation;
+        const color = segmentColors[i % segmentColors.length];
+
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.arc(centerX, centerY, radius, segAngle, segAngle + anglePerSegment);
+        ctx.fillStyle = color;
+        ctx.fill();
+
+        // Stroke line between slices
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Draw Label
+        ctx.save();
+        ctx.translate(centerX, centerY);
+        ctx.rotate(segAngle + anglePerSegment / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 28px Inter, sans-serif';
+        ctx.shadowColor = 'rgba(0,0,0,0.35)';
+        ctx.shadowBlur = 6;
+        
+        // Truncate text if too long
+        let text = entries[i];
+        if (text.length > 18) text = text.substring(0, 16) + '...';
+        ctx.fillText(text, radius - 40, 10);
+        ctx.restore();
+      }
+
+      // Outer Rim Border
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+    }
+
+    // Spin Logic
+    function spinWheel() {
+      if (isSpinning || entries.length === 0) return;
+      isSpinning = true;
+      resultBanner.classList.add('hidden');
+
+      const fullSpins = 5 + Math.floor(Math.random() * 4); // 5 to 8 rotations
+      const extraAngle = Math.random() * 2 * Math.PI;
+      const targetRotation = currentRotation + (fullSpins * 2 * Math.PI) + extraAngle;
+      
+      const startRotation = currentRotation;
+      const totalDelta = targetRotation - startRotation;
+      const duration = 4000; // 4 seconds
+      const startTime = performance.now();
+      let lastTickAngle = currentRotation;
+
+      function animateSpin(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        
+        // Cubic ease-out deceleration
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        currentRotation = startRotation + (totalDelta * easeOut);
+
+        // Sound tick check
+        const segAngle = (2 * Math.PI) / entries.length;
+        if (Math.abs(currentRotation - lastTickAngle) >= segAngle) {
+          playTick();
+          lastTickAngle = currentRotation;
+        }
+
+        drawWheel();
+
+        if (progress < 1) {
+          requestAnimationFrame(animateSpin);
+        } else {
+          isSpinning = false;
+          computeWinner();
+        }
+      }
+
+      requestAnimationFrame(animateSpin);
+    }
+
+    function computeWinner() {
+      const numSegments = entries.length;
+      const segAngle = (2 * Math.PI) / numSegments;
+      // Top pointer is at -PI/2 (270 deg or 12 o'clock)
+      // Normalize rotation
+      const normalized = (currentRotation % (2 * Math.PI) + (2 * Math.PI)) % (2 * Math.PI);
+      // Pointer is at 3*PI/2 in standard polar coordinates
+      const pointerAngle = (3 * Math.PI / 2);
+      const relativeAngle = (pointerAngle - normalized + 2 * Math.PI) % (2 * Math.PI);
+      const winningIndex = Math.floor(relativeAngle / segAngle) % numSegments;
+
+      const winner = entries[winningIndex];
+      winnerNameEl.innerText = winner;
+      resultBanner.classList.remove('hidden');
+      playWinSound();
+
+      // Optional remove winner
+      if (removeWinnerCheck.checked) {
+        setTimeout(() => {
+          entries.splice(winningIndex, 1);
+          syncTextarea();
+          drawWheel();
+        }, 1200);
+      }
+    }
+
+    // UI Event Handlers
+    mainSpinBtn.addEventListener('click', spinWheel);
+    hubSpinBtn.addEventListener('click', spinWheel);
+    canvas.addEventListener('click', spinWheel);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target !== textarea) {
+        e.preventDefault();
+        spinWheel();
+      }
+    });
+
+    textarea.addEventListener('input', () => {
+      entries = textarea.value
+        .split('\n')
+        .map(s => s.trim())
+        .filter(s => s.length > 0);
+      counterBadge.innerText = `${entries.length} Entries Active`;
+      drawWheel();
+    });
+
+    shuffleBtn.addEventListener('click', () => {
+      for (let i = entries.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [entries[i], entries[j]] = [entries[j], entries[i]];
+      }
+      syncTextarea();
+      drawWheel();
+    });
+
+    sortBtn.addEventListener('click', () => {
+      entries.sort((a, b) => a.localeCompare(b));
+      syncTextarea();
+      drawWheel();
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      entries = [];
+      syncTextarea();
+      drawWheel();
+    });
+
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled) {
+        soundIcon.innerText = 'volume_up';
+        soundLabel.innerText = 'Sound FX ON';
+        soundIcon.className = 'material-symbols-outlined text-[16px] text-secondary';
+      } else {
+        soundIcon.innerText = 'volume_off';
+        soundLabel.innerText = 'Sound FX OFF';
+        soundIcon.className = 'material-symbols-outlined text-[16px] text-outline';
+      }
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen();
+      }
+    });
+
+    dismissBannerBtn.addEventListener('click', () => {
+      resultBanner.classList.add('hidden');
+    });
+
+    presetPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const key = pill.getAttribute('data-preset');
+        if (presets[key]) {
+          entries = [...presets[key]];
+          syncTextarea();
+          drawWheel();
+        }
+      });
+    });
+
+    function showToast(text) {
+      saveToast.innerText = text;
+      saveToast.classList.remove('hidden');
+      setTimeout(() => saveToast.classList.add('hidden'), 3000);
+    }
+
+    saveListBtn.addEventListener('click', () => {
+      showToast('Wheel entries saved to browser memory!');
+    });
+
+    shareListBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(window.location.href);
+      showToast('Shareable link copied to clipboard!');
+    });
+
+    document.getElementById('transferTeamsBtn').addEventListener('click', () => {
+      showToast('Exported roster directly to Team Generator tool.');
+    });
+
+    // Initialize
+    syncTextarea();
+    drawWheel();
+
+    // Handle responsive resize of canvas
+    window.addEventListener('resize', () => {
+      drawWheel();
+    });
+  })();
+</script></main><footer class="w-full bg-surface-container-low mt-space-2xl"><div class="max-w-[1280px] mx-auto px-margin-md py-space-2xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-lg"><div class="lg:col-span-2 flex flex-col gap-space-md"><div class="flex items-center gap-space-xs"><img alt="SpinPick Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBit2eqgouwC990mD6Xf2JaxUqfbUTpd6_R2POCE-7UG0t7WxoVMRsQpMF0bOI4SBRyAgWGzePrjOOMkUhHY1zyG1OLZCg72X_S3P_qjyytBmE5ZCjl0ixGzt2uFloODiCE6fIFVwRXjFIvo0a7e6WCPE5-JD13mpI9rXA9ZwF1gnx-YOxYQ3YJYpCcONn96gjh2_aUryfmfPBwohGIshTEvPrNidTqqiQHzeCeCQbXag"/><span class="font-headline-sm text-headline-sm text-primary">SpinPick</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Playful, instant decision utilities engineered for teachers, streamers, standups, and curious minds everywhere.</p><div class="flex items-center gap-space-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-md text-label-md">High speed • 100% fair pseudo-randomness</span></div></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-space-md">Spinners & Picks</h4><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li class="hover:text-primary transition-colors"><a data-path="wheel-spinner" href="#">Wheel Spinner</a></li><li class="hover:text-primary transition-colors"><a data-path="name-picker" href="#">Name Picker</a></li><li class="hover:text-primary transition-colors"><a data-path="team-generator" href="#">Team Generator</a></li><li class="hover:text-primary transition-colors"><a data-path="yes-no-wheel" href="#">Yes / No Wheel</a></li></ul></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-space-md">Quick Rollers</h4><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li class="hover:text-primary transition-colors"><a data-path="coin-flip" href="#">Coin Flip</a></li><li class="hover:text-primary transition-colors"><a data-path="dice-roller" href="#">Dice Roller</a></li><li class="hover:text-primary transition-colors"><a data-path="random-letter" href="#">Random Letter</a></li><li class="hover:text-primary transition-colors"><a data-path="countdown-timer" href="#">Countdown Timer</a></li></ul></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-space-md">Company & Legal</h4><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li class="hover:text-primary transition-colors"><a data-path="about" href="#">About Us</a></li><li class="hover:text-primary transition-colors"><a data-path="contact" href="#">Contact Support</a></li><li class="hover:text-primary transition-colors"><a data-path="privacy-policy" href="#">Privacy Policy</a></li><li class="hover:text-primary transition-colors"><a data-path="terms-of-service" href="#">Terms of Service</a></li></ul></div></div><div class="mt-space-2xl pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md font-body-md text-body-md text-on-surface-variant"><p>© 2025 SpinPick Decider Engine. Built with tactile speed.</p><div class="flex items-center gap-space-lg font-label-md text-label-md"><a class="hover:text-primary transition-colors" data-path="privacy-policy" href="#">Privacy</a><a class="hover:text-primary transition-colors" data-path="terms-of-service" href="#">Terms</a><a class="hover:text-primary transition-colors" data-path="contact" href="#">Contact</a></div></div></div></footer></body></html>

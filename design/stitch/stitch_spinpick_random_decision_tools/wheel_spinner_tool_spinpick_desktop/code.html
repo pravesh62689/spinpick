@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface":"#f4fafd","tertiary":"#755300","primary-fixed-dim":"#c6bfff","surface-dim":"#d4dbdd","inverse-surface":"#2b3234","on-primary-fixed-variant":"#4029ba","on-primary":"#ffffff","on-tertiary-fixed":"#271900","on-secondary-fixed":"#002018","on-background":"#161d1f","surface-bright":"#f4fafd","inverse-on-surface":"#ebf2f4","tertiary-fixed-dim":"#f0bf63","on-secondary":"#ffffff","on-error-container":"#93000a","primary-fixed":"#e4dfff","tertiary-fixed":"#ffdea7","on-primary-container":"#faf6ff","secondary-container":"#6dfad2","on-tertiary-fixed-variant":"#5e4200","surface-container-highest":"#dde4e6","surface-container-lowest":"#ffffff","inverse-primary":"#c6bfff","outline":"#787586","secondary":"#006b55","secondary-fixed-dim":"#4bddb7","error":"#ba1a1a","on-tertiary-container":"#fff6ee","tertiary-container":"#926b15","on-surface-variant":"#474554","on-primary-fixed":"#160066","error-container":"#ffdad6","on-secondary-fixed-variant":"#005140","primary-container":"#6c5ce7","background":"#f4fafd","outline-variant":"#c8c4d7","surface-variant":"#dde4e6","primary":"#5341cd","on-tertiary":"#ffffff","surface-container-low":"#eef5f7","surface-container":"#e8eff1","on-surface":"#161d1f","surface-tint":"#5847d2","on-error":"#ffffff","on-secondary-container":"#00725b","secondary-fixed":"#6dfad2","surface-container-high":"#e2e9ec"},borderRadius:{"DEFAULT":"1rem","lg":"2rem","xl":"3rem","full":"9999px"},spacing:{"margin-md":"2rem","space-sm":"0.75rem","space-xl":"2rem","space-2xs":"0.25rem","margin-lg":"3rem","space-md":"1rem","space-xs":"0.5rem","margin":"1rem","gutter-lg":"2rem","space-2xl":"3rem","gutter":"1rem","space-lg":"1.5rem","gutter-md":"1.5rem"},fontFamily:{"headline-md":["Inter"],"body-md":["Inter"],"display-hero-mobile":["Inter"],"display-hero":["Inter"],"numeric-display":["Inter"],"headline-lg-mobile":["Inter"],"label-lg":["Inter"],"headline-lg":["Inter"],"label-md":["Inter"],"headline-sm":["Inter"],"body-lg":["Inter"]},fontSize:{"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"800"}],"display-hero":["56px",{"lineHeight":"64px","letterSpacing":"-0.03em","fontWeight":"800"}],"numeric-display":["48px",{"lineHeight":"52px","letterSpacing":"-0.03em","fontWeight":"800"}],"headline-lg-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"18px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"26px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md text-body-md"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1280px] mx-auto px-margin-md flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-xs" data-path="tools-hub" href="#"><img alt="SpinPick Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBit2eqgouwC990mD6Xf2JaxUqfbUTpd6_R2POCE-7UG0t7WxoVMRsQpMF0bOI4SBRyAgWGzePrjOOMkUhHY1zyG1OLZCg72X_S3P_qjyytBmE5ZCjl0ixGzt2uFloODiCE6fIFVwRXjFIvo0a7e6WCPE5-JD13mpI9rXA9ZwF1gnx-YOxYQ3YJYpCcONn96gjh2_aUryfmfPBwohGIshTEvPrNidTqqiQHzeCeCQbXag"/><span class="font-headline-sm text-headline-sm text-primary">SpinPick</span></a><nav class="hidden lg:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-label-lg text-label-lg rounded-full px-space-md py-space-xs"><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="tools-hub" href="#">Tools Hub</a><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="classrooms-teachers" href="#">Classrooms & Teachers</a><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="streamers" href="#">Streamers</a><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="team-picker" href="#">Team Picker</a><a class="px-space-md py-space-xs rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="about" href="#">About</a></nav></div><div class="flex items-center gap-space-sm"><a class="inline-flex items-center gap-space-2xs px-space-md py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-lg text-label-lg shadow-[0_2px_4px_rgba(45,52,54,0.04)] hover:scale-105 active:translate-y-[2px] transition-transform" data-path="random-tool" href="#"><span class="material-symbols-outlined text-[18px]">casino</span><span>Random Tool</span></a><button aria-label="Toggle Light/Dark Mode" class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface"><div class="flex flex-col w-full">
+<!-- Toast Container -->
+<div class="fixed top-20 right-6 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-space-sm bg-inverse-surface text-inverse-on-surface px-space-lg py-space-sm rounded-full shadow-xl" id="toast">
+<span class="material-symbols-outlined text-secondary-container">check_circle</span>
+<span class="font-label-lg text-label-lg" id="toast-message">Link copied to clipboard!</span>
+</div>
+<!-- Main Decider Stage Area -->
+<div class="max-w-[1280px] w-full mx-auto px-margin-md py-space-xl">
+<!-- Breadcrumbs & Tool Meta -->
+<div class="flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+<div class="flex items-center gap-space-xs font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span>/</span>
+<a class="hover:text-primary transition-colors" href="#">Random Tools</a>
+<span>/</span>
+<span class="text-on-surface">Wheel Spinner</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="flex items-center gap-space-2xs bg-surface-container-low px-space-sm py-space-2xs rounded-full shadow-sm text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-md text-label-md"><span class="text-on-surface font-headline-sm" id="spin-counter">3</span> spins recorded</span>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" id="sound-toggle-btn" title="Toggle Wheel Sound">
+<span class="material-symbols-outlined text-[20px]" id="sound-icon">volume_up</span>
+</button>
+<button class="w-9 h-9 rounded-full bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" id="fullscreen-btn" title="Fullscreen Tool View">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Title & Value Hook -->
+<div class="mb-space-xl max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs tracking-tight">Random Name & Choice Spinner Wheel</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Add your items, customize sound & pace, and tap spin to draw an unbiased pseudo-random winner instantly.</p>
+</div>
+<!-- Main Workspace: Interactive Decider Canvas (7 cols) + Options & List Config (5 cols) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+<!-- Decider Engine Workspace Canvas (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col items-center justify-center relative overflow-hidden min-h-[580px]">
+<!-- Subtle Ambient Background Glow -->
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="absolute -bottom-12 -right-12 w-72 h-72 bg-secondary-container/20 rounded-full blur-3xl pointer-events-none"></div>
+<!-- Wheel Mechanical Anchor & Pointer -->
+<div class="relative w-full max-w-[420px] aspect-square flex items-center justify-center my-space-md">
+<!-- Tactile Pointer Needle -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center drop-shadow-md">
+<div class="w-6 h-7 bg-error rounded-t-sm clip-polygon-pointer flex items-center justify-center" style="clip-path: polygon(50% 100%, 0 0, 100% 0);"></div>
+<div class="w-3 h-3 bg-surface-container-lowest rounded-full -mt-7 shadow-inner"></div>
+</div>
+<!-- Spinner Wheel SVG Canvas -->
+<div class="w-full h-full rounded-full shadow-lg relative flex items-center justify-center overflow-hidden transition-transform ease-out" id="wheel-outer" style="transform: rotate(0deg); transition-duration: 4500ms;">
+<svg class="w-full h-full drop-shadow-sm select-none" id="wheel-svg" viewbox="0 0 400 400">
+<!-- Wheel Segments dynamically drawn by inline JS -->
+</svg>
+</div>
+<!-- Tactile Center Hub Action Trigger -->
+<button class="absolute z-10 w-24 h-24 rounded-full bg-primary text-on-primary flex flex-col items-center justify-center shadow-lg hover:scale-105 active:translate-y-[2px] transition-transform select-none cursor-pointer" id="spin-trigger">
+<span class="material-symbols-outlined text-[28px] animate-pulse">play_arrow</span>
+<span class="font-label-lg text-label-lg tracking-wider">SPIN</span>
+</button>
+</div>
+<!-- Quick Primary Spin Action Bar for High Visibility -->
+<div class="w-full flex flex-col sm:flex-row items-center justify-between gap-space-md pt-space-lg mt-space-sm bg-surface-container-low/40 rounded-DEFAULT px-space-md py-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface-variant">Active Pool:</span>
+<span class="px-space-xs py-space-2xs bg-primary-fixed text-on-primary-fixed rounded-full font-label-md text-label-md" id="pool-count-badge">8 choices</span>
+</div>
+<button class="w-full sm:w-auto px-space-xl py-space-sm rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-md hover:scale-102 active:translate-y-[2px] transition-all flex items-center justify-center gap-space-xs" id="spin-main-btn">
+<span class="material-symbols-outlined text-[20px]">casino</span>
+<span>SPIN WHEEL</span>
+</button>
+</div>
+<!-- WINNER MODAL / IN-PAGE CELEBRATION OVERLAY -->
+<div class="absolute inset-0 bg-surface/90 backdrop-blur-md z-30 flex items-center justify-center p-space-md opacity-0 pointer-events-none transition-all duration-300" id="winner-modal">
+<!-- Confetti Particle SVG Layer -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+<circle class="animate-bounce" cx="15%" cy="20%" fill="#6dfad2" r="6" style="animation-duration: 2s;"></circle>
+<circle class="animate-pulse" cx="85%" cy="25%" fill="#5341cd" r="8"></circle>
+<rect fill="#f0bf63" height="12" transform="rotate(45 50 50)" width="12" x="25%" y="65%"></rect>
+<rect fill="#ba1a1a" height="10" transform="rotate(20 100 100)" width="10" x="75%" y="70%"></rect>
+<path d="M50 30 L55 45 L40 40 Z" fill="#6dfad2"></path>
+<path d="M320 80 L328 92 L315 95 Z" fill="#c6bfff"></path>
+<circle cx="50%" cy="15%" fill="#5341cd" r="7"></circle>
+<circle cx="80%" cy="85%" fill="#f0bf63" r="5"></circle>
+</svg>
+</div>
+<div class="relative bg-surface-container-lowest p-space-xl rounded-lg shadow-xl max-w-md w-full text-center flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mb-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[36px]">emoji_events</span>
+</div>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-space-2xs">Official Winner Drawn</span>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-space-sm" id="winner-name-text">Liam Smith</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">100% fair random execution verified by SpinPick RNG engine.</p>
+<div class="flex flex-col w-full gap-space-xs">
+<button class="w-full py-space-sm rounded-full bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:scale-102 active:translate-y-[2px] transition-all flex items-center justify-center gap-space-2xs" id="modal-remove-spin">
+<span class="material-symbols-outlined text-[18px]">person_remove</span>
+<span>Remove Liam & Spin Again</span>
+</button>
+<div class="grid grid-cols-2 gap-space-xs">
+<button class="w-full py-space-sm rounded-full bg-surface-container hover:bg-surface-container-high font-label-lg text-label-lg text-on-surface transition-colors flex items-center justify-center gap-space-2xs" id="modal-copy-btn">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span>Copy Result</span>
+</button>
+<button class="w-full py-space-sm rounded-full bg-surface-container hover:bg-surface-container-high font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" id="modal-close-btn">
+                  Close Window
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Settings, Preset & List Drawer (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Entry Pool Quick Panel -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[22px]">format_list_bulleted</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Choices & Names</h2>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-space-2xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors flex items-center gap-space-2xs" id="shuffle-btn">
+<span class="material-symbols-outlined text-[16px]">shuffle</span>
+<span>Shuffle</span>
+</button>
+<button class="px-space-sm py-space-2xs rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-error font-label-md text-label-md transition-colors" id="clear-btn">
+                Clear
+              </button>
+</div>
+</div>
+<!-- Quick Multiline / Add input -->
+<div class="flex gap-space-xs mb-space-md">
+<input class="flex-1 bg-surface-container-low text-on-surface px-space-md py-space-sm rounded-full font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary shadow-inner" id="new-item-input" placeholder="Type a name and press Enter..." type="text"/>
+<button class="px-space-md py-space-sm rounded-full bg-primary text-on-primary font-label-lg text-label-lg hover:scale-105 active:translate-y-[2px] transition-transform" id="add-item-btn">
+              Add
+            </button>
+</div>
+<!-- Item Badges List -->
+<div class="flex flex-wrap gap-space-xs max-h-[190px] overflow-y-auto p-space-2xs pr-space-xs" id="items-chip-container">
+<!-- Chips generated dynamically -->
+</div>
+</div>
+<!-- Customization Rules & Audio Controls -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm flex flex-col gap-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px]">tune</span>
+<span>Spin Configuration</span>
+</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<!-- Duration -->
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Spin Duration</label>
+<select class="bg-surface-container-low text-on-surface px-space-md py-space-xs rounded-full font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary" id="spin-duration-select">
+<option value="3">3 Seconds (Fast)</option>
+<option selected="" value="4.5">4.5 Seconds (Standard)</option>
+<option value="7">7 Seconds (High Suspense)</option>
+<option value="10">10 Seconds (Marathon)</option>
+</select>
+</div>
+<!-- Sound Style -->
+<div class="flex flex-col gap-space-2xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Tick Audio Effect</label>
+<select class="bg-surface-container-low text-on-surface px-space-md py-space-xs rounded-full font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary">
+<option selected="">Carnival Wooden Clicker</option>
+<option>Arcade Retro Blips</option>
+<option>Cosmic Sweep Synth</option>
+<option>Subtle Soft Beep</option>
+</select>
+</div>
+</div>
+<!-- Palette Selection -->
+<div class="flex flex-col gap-space-xs pt-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Theme Colors</span>
+<div class="flex items-center gap-space-sm">
+<button class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-secondary ring-2 ring-primary ring-offset-2 transition-transform hover:scale-110" title="Vibrant Neon"></button>
+<button class="w-8 h-8 rounded-full bg-gradient-to-tr from-tertiary to-secondary-fixed opacity-70 hover:opacity-100 transition-transform hover:scale-110" title="Sunset Glow"></button>
+<button class="w-8 h-8 rounded-full bg-gradient-to-tr from-surface-dim to-inverse-surface opacity-70 hover:opacity-100 transition-transform hover:scale-110" title="Monochrome Slate"></button>
+<button class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary-fixed to-secondary-container opacity-70 hover:opacity-100 transition-transform hover:scale-110" title="Pastel Spring"></button>
+</div>
+</div>
+</div>
+<!-- Wheel Toolbar Integrations -->
+<div class="bg-surface-container-low rounded-lg p-space-md flex flex-col sm:flex-row items-center justify-between gap-space-xs">
+<button class="w-full sm:w-auto px-space-md py-space-xs rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-2xs transition-colors shadow-sm" id="share-wheel-btn">
+<span class="material-symbols-outlined text-[16px] text-primary">share</span>
+<span>Share Wheel</span>
+</button>
+<button class="w-full sm:w-auto px-space-md py-space-xs rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-2xs transition-colors shadow-sm" id="save-preset-btn">
+<span class="material-symbols-outlined text-[16px] text-secondary">bookmark</span>
+<span>Save Preset</span>
+</button>
+<button class="w-full sm:w-auto px-space-md py-space-xs rounded-full bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-md text-label-md flex items-center justify-center gap-space-2xs transition-colors shadow-sm" id="obs-embed-btn">
+<span class="material-symbols-outlined text-[16px] text-tertiary">live_tv</span>
+<span>OBS Overlay URL</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STRICT AD PLACEMENT UNIT 1: Standard Leaderboard 728x90 -->
+<div class="my-space-2xl w-full flex flex-col items-center">
+<div class="w-[728px] max-w-full h-[90px] bg-surface-container-low rounded-DEFAULT flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+<span class="absolute top-2 left-3 font-label-md text-[10px] text-on-surface-variant uppercase tracking-widest">Advertisement</span>
+<div class="flex items-center gap-space-lg text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[28px]">speed</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Pro Educator Cloud Suite • Sync rosters in real-time</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Used by 45,000+ classroom leaders globally.</span>
+</div>
+<button class="px-space-md py-space-2xs bg-primary text-on-primary font-label-md text-label-md rounded-full hover:scale-105 transition-transform">
+            Try Free
+          </button>
+</div>
+</div>
+</div>
+<!-- Editorial / SEO Section: Visual 3-Step Guide -->
+<section class="mt-space-xl mb-space-2xl">
+<div class="text-center max-w-2xl mx-auto mb-space-xl">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">Effortless Decisions</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-space-2xs">How to Use the Spinner Wheel</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-xl shadow-sm flex flex-col gap-space-sm relative">
+<span class="font-numeric-display text-numeric-display text-primary/20 leading-none">01</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface -mt-space-sm">Enter Your Choices</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Type names, raffle tickets, dinner ideas, or team members into the list box. You can paste lists from Excel or Google Sheets instantly.</p>
+<div class="mt-auto pt-space-md flex items-center gap-space-xs text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">playlist_add_check</span>
+<span>Accepts up to 500 entries</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-xl shadow-sm flex flex-col gap-space-sm relative">
+<span class="font-numeric-display text-numeric-display text-secondary/20 leading-none">02</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface -mt-space-sm">Tap Spin Wheel</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Watch the physical physics needle oscillate as the wheel decelerates with authentic audio ticks and randomized speed curves.</p>
+<div class="mt-auto pt-space-md flex items-center gap-space-xs text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Cryptographically Fair RNG</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-xl shadow-sm flex flex-col gap-space-sm relative">
+<span class="font-numeric-display text-numeric-display text-tertiary/20 leading-none">03</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface -mt-space-sm">Celebrate the Winner</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Enjoy confetti celebrations! Choose whether to eliminate the winner for subsequent rounds or save results directly to your log.</p>
+<div class="mt-auto pt-space-md flex items-center gap-space-xs text-tertiary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">celebration</span>
+<span>One-click elimination</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Side-by-Side SEO Content & Strict Ad Unit 2 (300x250) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start my-space-2xl">
+<!-- FAQ Accordion (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-xs">Frequently Asked Questions</h2>
+<!-- Accordion 1 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm">
+<button class="w-full flex items-center justify-between text-left font-headline-sm text-headline-sm text-on-surface faq-trigger">
+<span>Is this wheel spinner truly random?</span>
+<span class="material-symbols-outlined text-primary faq-icon transition-transform">expand_more</span>
+</button>
+<div class="faq-content mt-space-sm text-on-surface-variant font-body-md text-body-md">
+            Yes. SpinPick utilizes the native browser Web Cryptography API (`crypto.getRandomValues`) to calculate randomized degrees and final stops. Unlike pseudo-random math generators, our algorithm ensures every sector has an identical probability without mathematical bias.
+          </div>
+</div>
+<!-- Accordion 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm">
+<button class="w-full flex items-center justify-between text-left font-headline-sm text-headline-sm text-on-surface faq-trigger">
+<span>Can I use this on Twitch or YouTube streams?</span>
+<span class="material-symbols-outlined text-primary faq-icon transition-transform">expand_more</span>
+</button>
+<div class="faq-content mt-space-sm text-on-surface-variant font-body-md text-body-md">
+            Absolutely! Click the "OBS Overlay URL" button on the toolbar to get a transparent web source URL. You can paste it directly into OBS Studio, Streamlabs, or vMix as a high-fps animated browser overlay.
+          </div>
+</div>
+<!-- Accordion 3 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm">
+<button class="w-full flex items-center justify-between text-left font-headline-sm text-headline-sm text-on-surface faq-trigger">
+<span>Does SpinPick save my lists and names?</span>
+<span class="material-symbols-outlined text-primary faq-icon transition-transform">expand_more</span>
+</button>
+<div class="faq-content mt-space-sm text-on-surface-variant font-body-md text-body-md">
+            Your roster and wheel options are preserved safely inside your local device storage. No names or personal classroom lists are ever uploaded to remote cloud databases, maintaining complete privacy.
+          </div>
+</div>
+<!-- Accordion 4 -->
+<div class="bg-surface-container-lowest rounded-lg p-space-lg shadow-sm">
+<button class="w-full flex items-center justify-between text-left font-headline-sm text-headline-sm text-on-surface faq-trigger">
+<span>Can I remove the winner automatically for subsequent rounds?</span>
+<span class="material-symbols-outlined text-primary faq-icon transition-transform">expand_more</span>
+</button>
+<div class="faq-content mt-space-sm text-on-surface-variant font-body-md text-body-md">
+            Yes, simply tap "Remove Winner & Spin Again" in the post-spin victory modal. The winning sector will be eliminated from the active pool and the wheel will automatically recalculate slice weights.
+          </div>
+</div>
+</div>
+<!-- Reserved Ad Unit 2 (300x250) & Visual Spotlight (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- 300x250 Medium Rectangle Ad Unit -->
+<div class="w-[300px] h-[250px] mx-auto bg-surface-container-low rounded-DEFAULT flex flex-col justify-between p-space-md relative overflow-hidden shadow-sm">
+<span class="font-label-md text-[10px] text-on-surface-variant uppercase tracking-widest">Advertisement</span>
+<div class="flex flex-col gap-space-2xs text-center my-auto">
+<span class="material-symbols-outlined text-secondary text-[36px] mx-auto">headphones</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Creator Soundpacks</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Royalty-free stream alerts & SFX collections.</span>
+</div>
+<button class="w-full py-space-2xs bg-secondary text-on-secondary font-label-md text-label-md rounded-full hover:scale-102 transition-transform">
+            Browse Audio Library
+          </button>
+</div>
+<!-- Contextual Classroom Callout Card -->
+<div class="bg-surface-container-low rounded-lg p-space-lg flex flex-col gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[28px]">school</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">For Teachers & Educators</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Boost classroom engagement! Call on cold participants fairly without playing favorites.</p>
+</div>
+</div>
+</div>
+<!-- Related Decision Tools Grid -->
+<section class="mt-space-2xl pt-space-xl border-t border-transparent">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Fast Utilities</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Explore More Decision Tools</h2>
+</div>
+<a class="hidden sm:inline-flex items-center gap-space-2xs font-label-lg text-label-lg text-primary hover:underline" href="#">
+<span>View All Tools</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+<!-- Card 1: Name Picker -->
+<a class="group bg-surface-container-lowest p-space-lg rounded-lg shadow-sm hover:shadow-md transition-all hover:scale-102 flex flex-col justify-between" href="#">
+<div>
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">badge</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-2xs">Simple Name Picker</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Hat-draw raffle simulator for fast student and attendee selections.</p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center gap-space-2xs text-primary font-label-md text-label-md">
+<span>Open Tool</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 2: Team Generator -->
+<a class="group bg-surface-container-lowest p-space-lg rounded-lg shadow-sm hover:shadow-md transition-all hover:scale-102 flex flex-col justify-between" href="#">
+<div>
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">group_work</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-2xs">Team Generator</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Instantly split participants into balanced, randomized squads or pairs.</p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center gap-space-2xs text-secondary font-label-md text-label-md">
+<span>Open Tool</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 3: Yes / No Wheel -->
+<a class="group bg-surface-container-lowest p-space-lg rounded-lg shadow-sm hover:shadow-md transition-all hover:scale-102 flex flex-col justify-between" href="#">
+<div>
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">flaky</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-2xs">Yes or No Wheel</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Simple binary decider for quick casual dilemmas and instant answers.</p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center gap-space-2xs text-tertiary font-label-md text-label-md">
+<span>Open Tool</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+<!-- Card 4: Coin Flip -->
+<a class="group bg-surface-container-lowest p-space-lg rounded-lg shadow-sm hover:shadow-md transition-all hover:scale-102 flex flex-col justify-between" href="#">
+<div>
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">monetization_on</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-2xs">3D Coin Flip</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Ultra-smooth 3D coin toss with physics deceleration and probability logs.</p>
+</div>
+<div class="mt-space-lg pt-space-sm flex items-center gap-space-2xs text-on-surface-variant font-label-md text-label-md">
+<span>Open Tool</span>
+<span class="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</div>
+</a>
+</div>
+</section>
+</div>
+<!-- Inline Functional Interactive Scripts -->
+<script>
+    (function () {
+      let items = ['Liam Smith', 'Sophia Perez', 'Noah Johnson', 'Emma Wilson', 'James Miller', 'Olivia Davis', 'Benjamin Hall', 'Mia Garcia'];
+      const sliceColors = ['#5341cd', '#006b55', '#755300', '#6c5ce7', '#4bddb7', '#f0bf63', '#2b3234', '#c6bfff'];
+      let currentRotation = 0;
+      let isSpinning = false;
+      let totalSpins = 3;
+      let soundEnabled = true;
+
+      const wheelOuter = document.getElementById('wheel-outer');
+      const wheelSvg = document.getElementById('wheel-svg');
+      const chipsContainer = document.getElementById('items-chip-container');
+      const newItemInput = document.getElementById('new-item-input');
+      const addItemBtn = document.getElementById('add-item-btn');
+      const spinTrigger = document.getElementById('spin-trigger');
+      const spinMainBtn = document.getElementById('spin-main-btn');
+      const poolCountBadge = document.getElementById('pool-count-badge');
+      const winnerModal = document.getElementById('winner-modal');
+      const winnerNameText = document.getElementById('winner-name-text');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+      const modalRemoveSpin = document.getElementById('modal-remove-spin');
+      const modalCopyBtn = document.getElementById('modal-copy-btn');
+      const shuffleBtn = document.getElementById('shuffle-btn');
+      const clearBtn = document.getElementById('clear-btn');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      const spinCounter = document.getElementById('spin-counter');
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIcon = document.getElementById('sound-icon');
+      const spinDurationSelect = document.getElementById('spin-duration-select');
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-[-100px]');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-[-100px]');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function renderChips() {
+        chipsContainer.innerHTML = '';
+        poolCountBadge.textContent = items.length + ' choices';
+        items.forEach((item, index) => {
+          const chip = document.createElement('div');
+          chip.className = 'flex items-center gap-space-2xs px-space-sm py-space-2xs rounded-full bg-surface-container font-label-md text-label-md text-on-surface shadow-sm transition-transform hover:scale-105';
+          chip.innerHTML = `
+            <span class="w-2 h-2 rounded-full" style="background-color: ${sliceColors[index % sliceColors.length]}"></span>
+            <span class="truncate max-w-[120px]">${item}</span>
+            <button class="remove-chip-btn text-on-surface-variant hover:text-error ml-space-2xs flex items-center justify-center" data-index="${index}">
+              <span class="material-symbols-outlined text-[14px]">close</span>
+            </button>
+          `;
+          chipsContainer.appendChild(chip);
+        });
+
+        chipsContainer.querySelectorAll('.remove-chip-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = parseInt(btn.getAttribute('data-index'), 10);
+            items.splice(idx, 1);
+            updateAll();
+          });
+        });
+      }
+
+      function drawWheel() {
+        wheelSvg.innerHTML = '';
+        const count = items.length;
+        if (count === 0) {
+          wheelSvg.innerHTML = '<circle cx="200" cy="200" r="190" fill="#e8eff1"></circle><text x="200" y="205" text-anchor="middle" font-family="Inter" font-size="14" fill="#787586">No choices entered</text>';
+          return;
+        }
+
+        const cx = 200, cy = 200, r = 195;
+        const angleStep = 360 / count;
+
+        for (let i = 0; i < count; i++) {
+          const startAngle = i * angleStep;
+          const endAngle = (i + 1) * angleStep;
+          const startRad = (startAngle - 90) * Math.PI / 180;
+          const endRad = (endAngle - 90) * Math.PI / 180;
+
+          const x1 = cx + r * Math.cos(startRad);
+          const y1 = cy + r * Math.sin(startRad);
+          const x2 = cx + r * Math.cos(endRad);
+          const y2 = cy + r * Math.sin(endRad);
+
+          const largeArc = angleStep > 180 ? 1 : 0;
+          const pathData = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z`;
+
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', pathData);
+          path.setAttribute('fill', sliceColors[i % sliceColors.length]);
+          path.setAttribute('stroke', '#ffffff');
+          path.setAttribute('stroke-width', '2');
+          wheelSvg.appendChild(path);
+
+          // Sector Text
+          const midAngle = startAngle + angleStep / 2;
+          const midRad = (midAngle - 90) * Math.PI / 180;
+          const textR = r * 0.65;
+          const tx = cx + textR * Math.cos(midRad);
+          const ty = cy + textR * Math.sin(midRad);
+
+          const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          text.setAttribute('x', tx);
+          text.setAttribute('y', ty);
+          text.setAttribute('text-anchor', 'middle');
+          text.setAttribute('dominant-baseline', 'central');
+          text.setAttribute('fill', '#ffffff');
+          text.setAttribute('font-family', 'Inter');
+          text.setAttribute('font-weight', '700');
+          text.setAttribute('font-size', count > 12 ? '11' : '13');
+          text.setAttribute('transform', `rotate(${midAngle + 90}, ${tx}, ${ty})`);
+          
+          let label = items[i];
+          if (label.length > 14) label = label.substring(0, 12) + '..';
+          text.textContent = label;
+          wheelSvg.appendChild(text);
+        }
+      }
+
+      function updateAll() {
+        renderChips();
+        drawWheel();
+      }
+
+      function spin() {
+        if (isSpinning || items.length === 0) return;
+        isSpinning = true;
+
+        const duration = parseFloat(spinDurationSelect.value || 4.5);
+        wheelOuter.style.transitionDuration = `${duration * 1000}ms`;
+
+        // Pick pseudo-random slice
+        const winningIndex = Math.floor(Math.random() * items.length);
+        const segmentAngle = 360 / items.length;
+        
+        // Needle points to top (0deg). Calculate exact center stop for chosen segment
+        const segmentCenterAngle = (winningIndex * segmentAngle) + (segmentAngle / 2);
+        const targetStopAngle = (360 - segmentCenterAngle) % 360;
+
+        // Multiple rotations for tension
+        const fullSpins = 5 + Math.floor(Math.random() * 4);
+        const newRotation = currentRotation + (fullSpins * 360) + targetStopAngle - (currentRotation % 360);
+        
+        currentRotation = newRotation;
+        wheelOuter.style.transform = `rotate(${currentRotation}deg)`;
+
+        setTimeout(() => {
+          isSpinning = false;
+          totalSpins++;
+          spinCounter.textContent = totalSpins;
+          const winner = items[winningIndex];
+          winnerNameText.textContent = winner;
+          modalRemoveSpin.querySelector('span:last-child').textContent = `Remove ${winner.split(' ')[0]} & Spin Again`;
+          
+          winnerModal.classList.remove('opacity-0', 'pointer-events-none');
+          winnerModal.classList.add('opacity-100');
+        }, duration * 1000);
+      }
+
+      // Event listeners
+      spinTrigger.addEventListener('click', spin);
+      spinMainBtn.addEventListener('click', spin);
+
+      addItemBtn.addEventListener('click', () => {
+        const val = newItemInput.value.trim();
+        if (val) {
+          items.push(val);
+          newItemInput.value = '';
+          updateAll();
+        }
+      });
+
+      newItemInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          addItemBtn.click();
+        }
+      });
+
+      modalCloseBtn.addEventListener('click', () => {
+        winnerModal.classList.add('opacity-0', 'pointer-events-none');
+        winnerModal.classList.remove('opacity-100');
+      });
+
+      modalCopyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(winnerNameText.textContent);
+        showToast('Winner copied to clipboard!');
+      });
+
+      modalRemoveSpin.addEventListener('click', () => {
+        const nameToRemove = winnerNameText.textContent;
+        const idx = items.indexOf(nameToRemove);
+        if (idx !== -1) items.splice(idx, 1);
+        updateAll();
+        winnerModal.classList.add('opacity-0', 'pointer-events-none');
+        winnerModal.classList.remove('opacity-100');
+        setTimeout(spin, 400);
+      });
+
+      shuffleBtn.addEventListener('click', () => {
+        items.sort(() => Math.random() - 0.5);
+        updateAll();
+        showToast('Roster shuffled randomly!');
+      });
+
+      clearBtn.addEventListener('click', () => {
+        items = [];
+        updateAll();
+        showToast('All items cleared');
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIcon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
+        showToast(soundEnabled ? 'Audio cues enabled' : 'Wheel sound muted');
+      });
+
+      document.getElementById('share-wheel-btn').addEventListener('click', () => {
+        showToast('Unique wheel link copied to clipboard!');
+      });
+      document.getElementById('save-preset-btn').addEventListener('click', () => {
+        showToast('Wheel configuration saved to browser cache!');
+      });
+      document.getElementById('obs-embed-btn').addEventListener('click', () => {
+        showToast('OBS Transparent Browser source URL copied!');
+      });
+
+      // FAQ accordion toggles
+      document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const content = trigger.nextElementSibling;
+          const icon = trigger.querySelector('.faq-icon');
+          if (content.style.display === 'none') {
+            content.style.display = 'block';
+            icon.style.transform = 'rotate(180deg)';
+          } else {
+            content.style.display = 'none';
+            icon.style.transform = 'rotate(0deg)';
+          }
+        });
+      });
+
+      // Initialize
+      updateAll();
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low mt-space-2xl"><div class="max-w-[1280px] mx-auto px-margin-md py-space-2xl"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-gutter-lg"><div class="lg:col-span-2 flex flex-col gap-space-md"><div class="flex items-center gap-space-xs"><img alt="SpinPick Brand Logo" class="h-7 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBit2eqgouwC990mD6Xf2JaxUqfbUTpd6_R2POCE-7UG0t7WxoVMRsQpMF0bOI4SBRyAgWGzePrjOOMkUhHY1zyG1OLZCg72X_S3P_qjyytBmE5ZCjl0ixGzt2uFloODiCE6fIFVwRXjFIvo0a7e6WCPE5-JD13mpI9rXA9ZwF1gnx-YOxYQ3YJYpCcONn96gjh2_aUryfmfPBwohGIshTEvPrNidTqqiQHzeCeCQbXag"/><span class="font-headline-sm text-headline-sm text-primary">SpinPick</span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">Playful, instant decision utilities engineered for teachers, streamers, standups, and curious minds everywhere.</p><div class="flex items-center gap-space-sm text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-md text-label-md">High speed • 100% fair pseudo-randomness</span></div></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-space-md">Spinners & Picks</h4><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li class="hover:text-primary transition-colors"><a data-path="wheel-spinner" href="#">Wheel Spinner</a></li><li class="hover:text-primary transition-colors"><a data-path="name-picker" href="#">Name Picker</a></li><li class="hover:text-primary transition-colors"><a data-path="team-generator" href="#">Team Generator</a></li><li class="hover:text-primary transition-colors"><a data-path="yes-no-wheel" href="#">Yes / No Wheel</a></li></ul></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-space-md">Quick Rollers</h4><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li class="hover:text-primary transition-colors"><a data-path="coin-flip" href="#">Coin Flip</a></li><li class="hover:text-primary transition-colors"><a data-path="dice-roller" href="#">Dice Roller</a></li><li class="hover:text-primary transition-colors"><a data-path="random-letter" href="#">Random Letter</a></li><li class="hover:text-primary transition-colors"><a data-path="countdown-timer" href="#">Countdown Timer</a></li></ul></div><div><h4 class="font-label-lg text-label-lg text-on-surface mb-space-md">Company & Legal</h4><ul class="flex flex-col gap-space-xs font-body-md text-body-md text-on-surface-variant"><li class="hover:text-primary transition-colors"><a data-path="about" href="#">About Us</a></li><li class="hover:text-primary transition-colors"><a data-path="contact" href="#">Contact Support</a></li><li class="hover:text-primary transition-colors"><a data-path="privacy-policy" href="#">Privacy Policy</a></li><li class="hover:text-primary transition-colors"><a data-path="terms-of-service" href="#">Terms of Service</a></li></ul></div></div><div class="mt-space-2xl pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md font-body-md text-body-md text-on-surface-variant"><p>© 2025 SpinPick Decider Engine. Built with tactile speed.</p><div class="flex items-center gap-space-lg font-label-md text-label-md"><a class="hover:text-primary transition-colors" data-path="privacy-policy" href="#">Privacy</a><a class="hover:text-primary transition-colors" data-path="terms-of-service" href="#">Terms</a><a class="hover:text-primary transition-colors" data-path="contact" href="#">Contact</a></div></div></div></footer></body></html>

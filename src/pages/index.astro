@@ -1,0 +1,128 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WheelWidget from '../components/WheelWidget.astro';
+import AdsterraUnit from '../components/AdsterraUnit.astro';
+import Icon from '../components/Icon.astro';
+import { TOOLS } from '../data/tools';
+
+const siteUrl = 'https://spinpick.pages.dev/';
+const jsonLd = [
+  {
+    '@type': 'WebSite',
+    name: 'SpinPick',
+    url: siteUrl,
+    description: 'Fast client-side wheel spinner, random name picker, team generator, dice roller, coin flip, and classroom timer.',
+  },
+  {
+    '@type': 'WebApplication',
+    name: 'SpinPick Wheel Spinner',
+    url: siteUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+];
+---
+<Layout
+  title="SpinPick — Free Wheel Spinner & Random Decision Tools"
+  description="Spin a custom wheel, pick random names, split teams, roll dice, or flip a coin. 100% client-side CSPRNG tools with zero login."
+  pageTitleFull={true}
+  jsonLd={jsonLd}
+>
+  <section class="sp-hero-head">
+    <h1>Custom Wheel Spinner &amp; Random Decision Tools</h1>
+    <p>Add your own choices, spin with browser <code>crypto.getRandomValues()</code>, and share via URL hash. No account required.</p>
+  </section>
+
+  <WheelWidget heading="SpinPick Custom Wheel Spinner" />
+
+  <AdsterraUnit unit="728x90" />
+
+  <section class="sp-tools-section">
+    <div class="sp-section-head">
+      <h2>All 9 Randomizer Tools</h2>
+      <a href="/tools/" class="sp-btn sp-btn-secondary">Browse by Category <Icon name="arrow-right" size={16} /></a>
+    </div>
+    <div class="sp-grid-tools">
+      {TOOLS.map((tool) => (
+        <a href={`/tools/${tool.slug}/`} class="sp-card sp-tool-card">
+          <div class="sp-tool-card-top">
+            <span class="sp-tool-icon"><Icon name={tool.icon} size={22} /></span>
+            <span class="sp-pill">{tool.badge}</span>
+          </div>
+          <h3>{tool.name}</h3>
+          <p>{tool.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <AdsterraUnit unit="300x250" />
+</Layout>
+
+<style>
+  .sp-hero-head {
+    margin-bottom: 1.25rem;
+  }
+  .sp-hero-head h1 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+    letter-spacing: -0.02em;
+  }
+  .sp-hero-head p {
+    margin: 0;
+    color: var(--on-surface-variant);
+    max-width: 680px;
+  }
+  .sp-tools-section {
+    margin: 2rem 0;
+  }
+  .sp-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .sp-section-head h2 {
+    margin: 0;
+    font-size: 1.45rem;
+  }
+  .sp-tool-card {
+    padding: 1.25rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .sp-tool-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .sp-tool-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sp-tool-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-md);
+    background: var(--primary-fixed);
+    color: var(--on-primary-fixed);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sp-tool-card h3 {
+    margin: 0.25rem 0 0;
+    font-size: 1.1rem;
+  }
+  .sp-tool-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--on-surface-variant);
+  }
+</style>

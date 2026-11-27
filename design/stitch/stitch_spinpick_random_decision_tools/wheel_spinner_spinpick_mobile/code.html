@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface": "#f4fafd", "tertiary": "#755300", "primary-fixed-dim": "#c6bfff", "surface-dim": "#d4dbdd", "inverse-surface": "#2b3234", "on-primary-fixed-variant": "#4029ba", "on-primary": "#ffffff", "on-tertiary-fixed": "#271900", "on-secondary-fixed": "#002018", "on-background": "#161d1f", "surface-bright": "#f4fafd", "inverse-on-surface": "#ebf2f4", "tertiary-fixed-dim": "#f0bf63", "on-secondary": "#ffffff", "on-error-container": "#93000a", "primary-fixed": "#e4dfff", "tertiary-fixed": "#ffdea7", "on-primary-container": "#faf6ff", "secondary-container": "#6dfad2", "on-tertiary-fixed-variant": "#5e4200", "surface-container-highest": "#dde4e6", "surface-container-lowest": "#ffffff", "inverse-primary": "#c6bfff", "outline": "#787586", "secondary": "#006b55", "secondary-fixed-dim": "#4bddb7", "error": "#ba1a1a", "on-tertiary-container": "#fff6ee", "tertiary-container": "#926b15", "on-surface-variant": "#474554", "on-primary-fixed": "#160066", "error-container": "#ffdad6", "on-secondary-fixed-variant": "#005140", "primary-container": "#6c5ce7", "background": "#f4fafd", "outline-variant": "#c8c4d7", "surface-variant": "#dde4e6", "primary": "#5341cd", "on-tertiary": "#ffffff", "surface-container-low": "#eef5f7", "surface-container": "#e8eff1", "on-surface": "#161d1f", "surface-tint": "#5847d2", "on-error": "#ffffff", "on-secondary-container": "#00725b", "secondary-fixed": "#6dfad2", "surface-container-high": "#e2e9ec" }, borderRadius: { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, spacing: { "margin-md": "2rem", "space-sm": "0.75rem", "space-xl": "2rem", "space-2xs": "0.25rem", "margin-lg": "3rem", "space-md": "1rem", "space-xs": "0.5rem", "margin": "1rem", "gutter-lg": "2rem", "space-2xl": "3rem", "gutter": "1rem", "space-lg": "1.5rem", "gutter-md": "1.5rem" }, fontFamily: { "headline-md": ["Inter"], "body-md": ["Inter"], "display-hero-mobile": ["Inter"], "display-hero": ["Inter"], "numeric-display": ["Inter"], "headline-lg-mobile": ["Inter"], "label-lg": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"], "headline-sm": ["Inter"], "body-lg": ["Inter"] }, fontSize: { "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.015em", fontWeight: "700" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }], "display-hero-mobile": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "800" }], "display-hero": ["56px", { lineHeight: "64px", letterSpacing: "-0.03em", fontWeight: "800" }], "numeric-display": ["48px", { lineHeight: "52px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-lg-mobile": ["26px", { lineHeight: "34px", letterSpacing: "-0.015em", fontWeight: "700" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.01em", fontWeight: "600" }], "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.02em", fontWeight: "600" }], "headline-sm": ["18px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-14 px-margin flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-xs"><button aria-label="Menu" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container active:translate-y-[2px] transition-transform text-on-surface" type="button"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex items-center gap-space-xs"><img alt="SpinPick Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBit2eqgouwC990mD6Xf2JaxUqfbUTpd6_R2POCE-7UG0t7WxoVMRsQpMF0bOI4SBRyAgWGzePrjOOMkUhHY1zyG1OLZCg72X_S3P_qjyytBmE5ZCjl0ixGzt2uFloODiCE6fIFVwRXjFIvo0a7e6WCPE5-JD13mpI9rXA9ZwF1gnx-YOxYQ3YJYpCcONn96gjh2_aUryfmfPBwohGIshTEvPrNidTqqiQHzeCeCQbXag"/><span class="font-headline-sm text-headline-sm text-on-surface hidden xs:inline">SpinPick</span></div></div><div class="flex items-center gap-space-xs"><span class="font-label-md text-label-md text-on-surface-variant line-clamp-1 max-w-[100px] text-right">Wheel Spinner</span><button aria-label="Toggle theme" class="w-11 h-11 flex items-center justify-center rounded-full hover:bg-surface-container active:translate-y-[2px] transition-transform text-on-surface" type="button"><span class="material-symbols-outlined text-[20px]">light_mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-14 pb-36 px-margin bg-surface flex-grow"><div class="flex flex-col w-full pb-8">
+<!-- Interactive Spinner Top Controls -->
+<div class="w-full flex items-center justify-between py-space-xs mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">
+        8
+      </span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Team Standup</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Toggle sound effect" class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center shadow-sm active:translate-y-[2px] transition-transform" id="soundToggleBtn">
+<span class="material-symbols-outlined text-[20px]" id="soundIcon">volume_up</span>
+</button>
+<button aria-label="Toggle zen mode" class="w-9 h-9 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center shadow-sm active:translate-y-[2px] transition-transform" id="fullscreenWheelBtn">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Wheel Playground (Hero Core) -->
+<div class="relative w-full max-w-[340px] mx-auto aspect-square flex items-center justify-center my-space-xs select-none">
+<!-- Outer Glow Ambient Backing -->
+<div class="absolute inset-2 rounded-full bg-gradient-to-tr from-primary-fixed-dim/30 via-secondary-fixed/20 to-tertiary-fixed/30 blur-2xl -z-10 pointer-events-none"></div>
+<!-- Ticker Arrow Indicator (Top Oriented) -->
+<div class="absolute -top-3 z-30 flex flex-col items-center">
+<div class="w-5 h-7 bg-error text-on-error rounded-b-md shadow-md flex items-center justify-center transform active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[16px] text-white">arrow_drop_down</span>
+</div>
+</div>
+<!-- Rotating SVG Canvas -->
+<div class="w-full h-full rounded-full shadow-xl overflow-hidden transition-transform duration-700 ease-out flex items-center justify-center bg-surface-container-lowest" id="wheelPlate">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 340 340">
+<!-- 8 Segments using theme paired colors -->
+<!-- 0: Liam Smith -->
+<path class="fill-primary" d="M 170 170 L 340 170 A 170 170 0 0 1 290.2 290.2 Z"></path>
+<!-- 1: Maya Patel -->
+<path class="fill-secondary" d="M 170 170 L 290.2 290.2 A 170 170 0 0 1 170 340 Z"></path>
+<!-- 2: Lucas Chen -->
+<path class="fill-tertiary-container" d="M 170 170 L 170 340 A 170 170 0 0 1 49.8 290.2 Z"></path>
+<!-- 3: Sarah Jenkins -->
+<path class="fill-primary-container" d="M 170 170 L 49.8 290.2 A 170 170 0 0 1 0 170 Z"></path>
+<!-- 4: Devonte Woods -->
+<path class="fill-secondary-container" d="M 170 170 L 0 170 A 170 170 0 0 1 49.8 49.8 Z"></path>
+<!-- 5: Elena Rostova -->
+<path class="fill-primary-fixed" d="M 170 170 L 49.8 49.8 A 170 170 0 0 1 170 0 Z"></path>
+<!-- 6: Kai Tanaka -->
+<path class="fill-tertiary-fixed" d="M 170 170 L 170 0 A 170 170 0 0 1 290.2 49.8 Z"></path>
+<!-- 7: Zoe Brooks -->
+<path class="fill-surface-container-high" d="M 170 170 L 290.2 49.8 A 170 170 0 0 1 340 170 Z"></path>
+<!-- Segment Labels -->
+<g class="text-[12px] font-bold" style="font-family: Inter, sans-serif;">
+<text class="fill-on-primary" text-anchor="middle" transform="rotate(22.5 170 170)" x="250" y="215">Liam S.</text>
+<text class="fill-on-secondary" text-anchor="middle" transform="rotate(67.5 170 170)" x="250" y="215">Maya P.</text>
+<text class="fill-on-tertiary-container" text-anchor="middle" transform="rotate(112.5 170 170)" x="250" y="215">Lucas C.</text>
+<text class="fill-on-primary-container" text-anchor="middle" transform="rotate(157.5 170 170)" x="250" y="215">Sarah J.</text>
+<text class="fill-on-secondary-container" text-anchor="middle" transform="rotate(202.5 170 170)" x="250" y="215">Devonte</text>
+<text class="fill-on-primary-fixed" text-anchor="middle" transform="rotate(247.5 170 170)" x="250" y="215">Elena R.</text>
+<text class="fill-on-tertiary-fixed" text-anchor="middle" transform="rotate(292.5 170 170)" x="250" y="215">Kai T.</text>
+<text class="fill-on-surface" text-anchor="middle" transform="rotate(337.5 170 170)" x="250" y="215">Zoe B.</text>
+</g>
+</svg>
+</div>
+<!-- Center Push Hub (Tactile Spring Button) -->
+<button class="absolute z-20 w-24 h-24 rounded-full bg-surface-container-lowest shadow-xl flex flex-col items-center justify-center p-1 active:scale-90 transition-transform cursor-pointer group" id="spinHubBtn">
+<div class="w-full h-full rounded-full bg-primary flex flex-col items-center justify-center text-on-primary shadow-inner">
+<span class="material-symbols-outlined text-[26px] group-hover:rotate-45 transition-transform">bolt</span>
+<span class="font-label-md text-label-md tracking-wider font-extrabold uppercase">SPIN</span>
+</div>
+</button>
+</div>
+<!-- Quick Tactile Secondary Control Bar -->
+<div class="w-full flex items-center justify-between gap-space-xs mt-space-sm mb-space-md">
+<button class="flex-1 py-space-xs px-space-xs rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center gap-space-2xs shadow-sm active:translate-y-[2px] transition-all" id="drawerToggleBtn">
+<span class="material-symbols-outlined text-[18px] text-primary">edit_note</span>
+<span class="font-label-md text-label-md">Edit (8)</span>
+</button>
+<button class="flex-1 py-space-xs px-space-xs rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center gap-space-2xs shadow-sm active:translate-y-[2px] transition-all" id="shuffleWheelBtn">
+<span class="material-symbols-outlined text-[18px] text-secondary">shuffle</span>
+<span class="font-label-md text-label-md">Shuffle</span>
+</button>
+<button aria-label="Wheel Settings" class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center shadow-sm active:translate-y-[2px] transition-all" id="settingsBtn">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button aria-label="Share Wheel" class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface flex items-center justify-center shadow-sm active:translate-y-[2px] transition-all" id="shareWheelBtn">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+</div>
+<!-- Winner Celebration Spotlight Card -->
+<div class="relative w-full rounded-DEFAULT bg-primary-container text-on-primary-container p-space-md shadow-md overflow-hidden mb-space-md" id="winnerCard">
+<!-- Confetti Ambient Deco -->
+<div class="absolute -right-4 -top-4 w-20 h-20 bg-secondary-container/20 rounded-full blur-xl pointer-events-none"></div>
+<div class="absolute left-2 bottom-1 opacity-20 text-[28px] pointer-events-none">✨</div>
+<div class="absolute right-4 top-2 opacity-25 text-[24px] pointer-events-none">🎉</div>
+<div class="relative z-10 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-2xs">
+<span class="font-label-md text-label-md tracking-wider uppercase bg-surface-container-lowest/20 px-space-xs py-0.5 rounded-full text-on-primary-container font-bold">
+            Recent Pick
+          </span>
+<span class="font-label-md text-label-md opacity-80">Just now</span>
+</div>
+<button aria-label="Dismiss Winner" class="text-on-primary-container opacity-70 hover:opacity-100" id="dismissWinnerBtn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex items-baseline gap-space-xs mt-0.5">
+<span class="text-[28px] leading-none">🏆</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary-container" id="winnerNameText">Liam Smith</span>
+</div>
+<div class="flex items-center gap-space-xs mt-space-2xs">
+<button class="flex-1 py-space-xs px-space-sm rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm active:translate-y-[1px] transition-transform flex items-center justify-center gap-space-2xs" id="removeWinnerBtn">
+<span class="material-symbols-outlined text-[16px]">remove_circle_outline</span>
+          Remove &amp; Re-spin
+        </button>
+<button aria-label="Cheer sound" class="w-9 h-9 rounded-full bg-surface-container-lowest/20 hover:bg-surface-container-lowest/30 text-on-primary-container flex items-center justify-center active:scale-95 transition-transform" id="cheerWinnerBtn">
+<span class="material-symbols-outlined text-[18px]">celebration</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Interactive Drawer / Quick Edit Names Sheet -->
+<div class="w-full rounded-DEFAULT bg-surface-container-low p-space-md shadow-sm mb-space-md">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">groups</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Quick Edit Items</span>
+</div>
+<button class="font-label-md text-label-md text-error hover:opacity-80" id="clearListBtn">Clear All</button>
+</div>
+<!-- Active Tag Badges Horizontal Wrap -->
+<div class="flex flex-wrap gap-space-2xs mb-space-sm" id="chipsContainer">
+<div class="inline-flex items-center gap-1 px-space-xs py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">
+<span>Liam S.</span>
+<button class="remove-chip-btn flex items-center" data-name="Liam S."><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="inline-flex items-center gap-1 px-space-xs py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">
+<span>Maya P.</span>
+<button class="remove-chip-btn flex items-center" data-name="Maya P."><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="inline-flex items-center gap-1 px-space-xs py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md">
+<span>Lucas C.</span>
+<button class="remove-chip-btn flex items-center" data-name="Lucas C."><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="inline-flex items-center gap-1 px-space-xs py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-md text-label-md">
+<span>Sarah J.</span>
+<button class="remove-chip-btn flex items-center" data-name="Sarah J."><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="inline-flex items-center gap-1 px-space-xs py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md">
+<span>Devonte</span>
+<button class="remove-chip-btn flex items-center" data-name="Devonte"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<div class="inline-flex items-center gap-1 px-space-xs py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">
+<span>Elena R.</span>
+<button class="remove-chip-btn flex items-center" data-name="Elena R."><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+</div>
+<!-- Quick Add Input Line -->
+<div class="flex items-center gap-space-xs">
+<div class="relative flex-grow">
+<input class="w-full bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant/60 text-body-md font-body-md rounded-full px-space-md py-space-xs outline-none shadow-sm focus:ring-2 focus:ring-primary" id="quickAddInput" placeholder="Add name or paste list..." type="text"/>
+</div>
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 shadow-md active:translate-y-[2px] transition-transform" id="quickAddBtn">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+</div>
+<!-- Reserved Mobile Ad Slot 1 (Standard 320x50 Bounding Box) -->
+<div class="w-full flex flex-col items-center my-space-xs">
+<div class="w-[320px] h-[50px] bg-surface-container-highest rounded-DEFAULT relative flex items-center justify-center overflow-hidden shadow-sm">
+<span class="absolute top-1 left-2 font-label-md text-[10px] tracking-widest text-on-surface-variant font-bold">ADVERTISEMENT</span>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">ads_click</span>
+<span class="font-label-md text-label-md text-outline">Interactive Raffle Kit Pro</span>
+</div>
+</div>
+</div>
+<!-- Accordion: How It Works & Fairness -->
+<div class="w-full rounded-DEFAULT bg-surface-container-low p-space-md my-space-sm shadow-sm">
+<details class="group">
+<summary class="flex items-center justify-between list-none cursor-pointer">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-secondary">verified</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">How it works &amp; Fairness</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="flex flex-col gap-space-sm pt-space-md text-on-surface-variant font-body-md text-body-md">
+<div class="flex items-start gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-[12px] shrink-0 mt-0.5">1</div>
+<p><span class="font-bold text-on-surface">Enter choices:</span> Add names, tasks, lunch spots, or bulk import directly via commas.</p>
+</div>
+<div class="flex items-start gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-[12px] shrink-0 mt-0.5">2</div>
+<p><span class="font-bold text-on-surface">Cryptographic Spin:</span> We use browser hardware entropy (WebCrypto API) so every spin delivers mathematically unpredictable fairness.</p>
+</div>
+<div class="flex items-start gap-space-xs">
+<div class="w-6 h-6 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-bold text-[12px] shrink-0 mt-0.5">3</div>
+<p><span class="font-bold text-on-surface">Eliminate or Repeat:</span> Tap "Remove &amp; Re-spin" to run multi-round giveaways without duplicates.</p>
+</div>
+</div>
+</details>
+</div>
+<!-- 2x2 Quick Decision Tools Grid -->
+<div class="w-full mt-space-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">More Randomizers</span>
+<span class="font-label-md text-label-md text-primary">View All</span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Tool 1: Dice -->
+<div class="p-space-md rounded-DEFAULT bg-surface-container-low hover:bg-surface-container text-on-surface shadow-sm active:translate-y-[1px] transition-all cursor-pointer flex flex-col justify-between h-28">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[24px] text-primary">casino</span>
+<span class="font-label-md text-label-md bg-surface-container-highest px-1.5 py-0.5 rounded-full text-on-surface-variant">3D D6</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm block">Dice Roller</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Single &amp; Multiple</span>
+</div>
+</div>
+<!-- Tool 2: Coin Flip -->
+<div class="p-space-md rounded-DEFAULT bg-surface-container-low hover:bg-surface-container text-on-surface shadow-sm active:translate-y-[1px] transition-all cursor-pointer flex flex-col justify-between h-28">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[24px] text-tertiary">toll</span>
+<span class="font-label-md text-label-md bg-surface-container-highest px-1.5 py-0.5 rounded-full text-on-surface-variant">50/50</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm block">Coin Flipper</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Heads or Tails</span>
+</div>
+</div>
+<!-- Tool 3: Team Divider -->
+<div class="p-space-md rounded-DEFAULT bg-surface-container-low hover:bg-surface-container text-on-surface shadow-sm active:translate-y-[1px] transition-all cursor-pointer flex flex-col justify-between h-28">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[24px] text-secondary">diversity_3</span>
+<span class="font-label-md text-label-md bg-surface-container-highest px-1.5 py-0.5 rounded-full text-on-surface-variant">Groups</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm block">Team Splitter</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Balanced Squads</span>
+</div>
+</div>
+<!-- Tool 4: Yes / No -->
+<div class="p-space-md rounded-DEFAULT bg-surface-container-low hover:bg-surface-container text-on-surface shadow-sm active:translate-y-[1px] transition-all cursor-pointer flex flex-col justify-between h-28">
+<div class="flex items-center justify-between">
+<span class="material-symbols-outlined text-[24px] text-primary-container">psychology_alt</span>
+<span class="font-label-md text-label-md bg-surface-container-highest px-1.5 py-0.5 rounded-full text-on-surface-variant">Fast</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm block">Yes or No</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Instant Clarity</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Micro-interactions Script (Pure Client Logic) -->
+<script>
+    (function() {
+      const wheelPlate = document.getElementById('wheelPlate');
+      const spinHubBtn = document.getElementById('spinHubBtn');
+      const winnerNameText = document.getElementById('winnerNameText');
+      const winnerCard = document.getElementById('winnerCard');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const quickAddBtn = document.getElementById('quickAddBtn');
+      const quickAddInput = document.getElementById('quickAddInput');
+      const chipsContainer = document.getElementById('chipsContainer');
+      const dismissWinnerBtn = document.getElementById('dismissWinnerBtn');
+      const removeWinnerBtn = document.getElementById('removeWinnerBtn');
+      const cheerWinnerBtn = document.getElementById('cheerWinnerBtn');
+      const shuffleWheelBtn = document.getElementById('shuffleWheelBtn');
+
+      let currentRotation = 0;
+      let isSpinning = false;
+      let soundEnabled = true;
+
+      const teamMembers = [
+        "Liam Smith",
+        "Maya Patel",
+        "Lucas Chen",
+        "Sarah Jenkins",
+        "Devonte Woods",
+        "Elena Rostova",
+        "Kai Tanaka",
+        "Zoe Brooks"
+      ];
+
+      function triggerConfettiBurst() {
+        for (let i = 0; i < 16; i++) {
+          const spark = document.createElement('div');
+          const colors = ['#6c5ce7', '#00b894', '#fdcb6e', '#e17055', '#0984e3'];
+          spark.className = 'fixed pointer-events-none z-50 rounded-full';
+          spark.style.width = Math.floor(Math.random() * 8 + 6) + 'px';
+          spark.style.height = spark.style.width;
+          spark.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          
+          const rect = winnerCard.getBoundingClientRect();
+          spark.style.left = (rect.left + rect.width / 2) + 'px';
+          spark.style.top = (rect.top + 20) + 'px';
+
+          document.body.appendChild(spark);
+
+          const destX = (Math.random() - 0.5) * 220;
+          const destY = (Math.random() - 1.2) * 160;
+
+          spark.animate([
+            { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+            { transform: `translate(${destX}px, ${destY}px) scale(0)`, opacity: 0 }
+          ], {
+            duration: 800 + Math.random() * 400,
+            easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+          }).onfinish = () => spark.remove();
+        }
+      }
+
+      function spinWheel() {
+        if (isSpinning) return;
+        isSpinning = true;
+
+        const extraRotations = 5 + Math.floor(Math.random() * 4);
+        const randomSegment = Math.floor(Math.random() * teamMembers.length);
+        const sliceDegree = 360 / teamMembers.length;
+        const targetStop = (teamMembers.length - randomSegment) * sliceDegree;
+
+        currentRotation += (extraRotations * 360) + targetStop;
+        wheelPlate.style.transition = 'transform 3.5s cubic-bezier(0.15, 0.9, 0.25, 1)';
+        wheelPlate.style.transform = `rotate(${currentRotation}deg)`;
+
+        setTimeout(() => {
+          isSpinning = false;
+          const selected = teamMembers[randomSegment];
+          winnerNameText.textContent = selected;
+          winnerCard.classList.remove('hidden');
+          triggerConfettiBurst();
+        }, 3600);
+      }
+
+      spinHubBtn?.addEventListener('click', spinWheel);
+
+      soundToggleBtn?.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIcon.textContent = soundEnabled ? 'volume_up' : 'volume_off';
+      });
+
+      shuffleWheelBtn?.addEventListener('click', () => {
+        currentRotation += 180 + Math.floor(Math.random() * 90);
+        wheelPlate.style.transition = 'transform 0.6s ease';
+        wheelPlate.style.transform = `rotate(${currentRotation}deg)`;
+      });
+
+      dismissWinnerBtn?.addEventListener('click', () => {
+        winnerCard.classList.add('hidden');
+      });
+
+      removeWinnerBtn?.addEventListener('click', () => {
+        const toRemove = winnerNameText.textContent.trim();
+        const chip = Array.from(chipsContainer.querySelectorAll('.remove-chip-btn'))
+          .find(btn => toRemove.includes(btn.getAttribute('data-name').split(' ')[0]));
+        if (chip) chip.closest('div').remove();
+        winnerCard.classList.add('hidden');
+        spinWheel();
+      });
+
+      cheerWinnerBtn?.addEventListener('click', triggerConfettiBurst);
+
+      quickAddBtn?.addEventListener('click', () => {
+        const val = quickAddInput.value.trim();
+        if (!val) return;
+        const chip = document.createElement('div');
+        chip.className = 'inline-flex items-center gap-1 px-space-xs py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md';
+        chip.innerHTML = `<span>${val}</span><button class="remove-chip-btn flex items-center" data-name="${val}"><span class="material-symbols-outlined text-[14px]">close</span></button>`;
+        chipsContainer.appendChild(chip);
+        quickAddInput.value = '';
+
+        chip.querySelector('.remove-chip-btn').addEventListener('click', () => chip.remove());
+      });
+
+      chipsContainer?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.remove-chip-btn');
+        if (btn) btn.closest('div').remove();
+      });
+    })();
+  </script>
+</div></main><div class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)]"><div class="flex flex-col items-center w-full"><div class="w-full flex justify-center py-space-2xs bg-surface-container-low"><div class="w-[320px] h-[50px] bg-surface-container-highest rounded-DEFAULT relative flex items-center justify-center overflow-hidden"><span class="absolute top-1 left-2 font-label-md text-[10px] tracking-widest text-on-surface-variant font-bold">SPONSOR</span><span class="font-label-md text-label-md text-outline">Mobile Banner Ad (320x50)</span></div></div><nav class="w-full h-16 px-gutter flex items-center justify-around" data-active-classes="text-primary font-bold"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] gap-space-2xs transition-colors text-primary font-bold" data-path="wheel-spinner" href="#"><span class="material-symbols-outlined text-[24px]">motion_photos_on</span><span class="font-label-md text-label-md">Spinner</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] gap-space-2xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="item-lists" href="#"><span class="material-symbols-outlined text-[24px]">format_list_bulleted</span><span class="font-label-md text-label-md">Lists</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] gap-space-2xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="history" href="#"><span class="material-symbols-outlined text-[24px]">history</span><span class="font-label-md text-label-md">History</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] gap-space-2xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="community-picks" href="#"><span class="material-symbols-outlined text-[24px]">explore</span><span class="font-label-md text-label-md">Explore</span></a></nav></div></div></body></html>

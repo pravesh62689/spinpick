@@ -1,0 +1,117 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import { getToolBySlug } from '../../data/tools';
+
+const tool = getToolBySlug('dice-roller');
+const url = 'https://spinpick.pages.dev/tools/dice-roller/';
+const jsonLd = [
+  {
+    '@type': 'WebApplication',
+    name: tool.name,
+    url,
+    description: tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick.pages.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools Hub', item: 'https://spinpick.pages.dev/tools/' },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: url },
+    ],
+  },
+];
+---
+<Layout title={tool.title} description={tool.description} pageTitleFull={true} jsonLd={jsonLd}>
+  <div class="sp-tool-head">
+    <h1>{tool.name}</h1>
+    <p>{tool.description}</p>
+  </div>
+
+  <section class="sp-card-soft sp-dice-stage">
+    <div class="sp-dice-controls">
+      <div class="sp-dice-types" id="diceTypeGroup">
+        {[4, 6, 8, 10, 12, 20, 100].map((sides) => (
+          <button type="button" class={`sp-btn sp-btn-secondary die-type-btn ${sides === 6 ? 'active' : ''}`} data-sides={sides}>
+            D{sides}
+          </button>
+        ))}
+      </div>
+      <label class="sp-dice-count">
+        <span>Dice Count (1–10)</span>
+        <input type="number" id="diceCountInput" class="sp-input" min="1" max="10" value="2" />
+      </label>
+    </div>
+
+    <div class="sp-dice-tray" id="diceTray" aria-live="polite"></div>
+
+    <div class="sp-dice-summary">
+      <span>Total: <strong id="diceTotal">0</strong></span>
+      <button type="button" id="rollDiceBtn" class="sp-btn sp-btn-primary">Roll Dice</button>
+    </div>
+  </section>
+
+  <ToolArticle tool={tool} />
+</Layout>
+
+<script>
+  import { randomInt, playTone } from '../../lib/random';
+  import { triggerPopunderAfterResult } from '../../lib/adManager';
+
+  let sides = 6;
+  const countInput = document.getElementById('diceCountInput') as HTMLInputElement | null;
+  const tray = document.getElementById('diceTray');
+  const totalEl = document.getElementById('diceTotal');
+
+  function roll(fireAd = true) {
+    const count = Math.max(1, Math.min(10, parseInt(countInput?.value || '2', 10) || 2));
+    const rolls: number[] = [];
+    for (let i = 0; i < count; i++) rolls.push(randomInt(1, sides));
+
+    if (tray) {
+      tray.innerHTML = '';
+      rolls.forEach((val) => {
+        const die = document.createElement('div');
+        die.className = 'sp-die-face';
+        die.textContent = String(val);
+        tray.appendChild(die);
+      });
+    }
+    if (totalEl) totalEl.textContent = String(rolls.reduce((a, b) => a + b, 0));
+    if (fireAd) {
+      playTone(480, 70, 'triangle', 0.05);
+      triggerPopunderAfterResult(window.location.pathname);
+    }
+  }
+
+  document.querySelectorAll('.die-type-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.die-type-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      sides = parseInt(btn.getAttribute('data-sides') || '6', 10);
+      roll(false);
+    });
+  });
+
+  document.getElementById('rollDiceBtn')?.addEventListener('click', () => roll(true));
+  roll(false);
+</script>
+
+<style>
+  .sp-tool-head { margin-bottom: 1.25rem; }
+  .sp-tool-head h1 { margin: 0 0 0.35rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  .sp-tool-head p { margin: 0; color: var(--on-surface-variant); }
+  .sp-dice-stage { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .sp-dice-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .sp-dice-types { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .die-type-btn.active { background: var(--primary-container); color: var(--on-primary-container); }
+  .sp-dice-count { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; }
+  .sp-dice-count .sp-input { width: 6.5rem; }
+  .sp-dice-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; padding: 1.25rem; background: var(--surface-container-lowest); border-radius: var(--radius-md); border: 1px solid var(--outline-variant); min-height: 110px; align-items: center; }
+  :global(.sp-die-face) { width: 4rem; height: 4rem; border-radius: var(--radius-md); background: var(--primary); color: var(--on-primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; box-shadow: var(--shadow-sm); }
+  .sp-dice-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-size: 1.25rem; }
+  .sp-dice-summary strong { color: var(--primary); font-size: 1.65rem; }
+</style>

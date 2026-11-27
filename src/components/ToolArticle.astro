@@ -1,0 +1,135 @@
+---
+import { TOOLS, type ToolDef } from '../data/tools';
+import AdsterraUnit from './AdsterraUnit.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  tool: ToolDef;
+}
+
+const { tool } = Astro.props;
+const relatedTools = tool.related
+  .map((slug) => TOOLS.find((t) => t.slug === slug))
+  .filter((t): t is ToolDef => Boolean(t));
+---
+<section class="sp-tool-docs">
+  <AdsterraUnit unit="728x90" />
+
+  <div class="sp-doc-block sp-card">
+    <h2>How to Use {tool.name}</h2>
+    <ol class="sp-howto-list">
+      {tool.howTo.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+  </div>
+
+  <AdsterraUnit unit="300x250" />
+
+  <div class="sp-doc-block sp-card">
+    <h2>Frequently Asked Questions</h2>
+    <div class="sp-faq-list">
+      {tool.faq.map((item) => (
+        <details class="sp-faq-item">
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <div class="sp-doc-block">
+    <h2>Related Decision Tools</h2>
+    <div class="sp-grid-tools">
+      {relatedTools.map((rel) => (
+        <a href={`/tools/${rel.slug}/`} class="sp-card sp-rel-card">
+          <div class="sp-rel-top">
+            <span class="sp-rel-icon"><Icon name={rel.icon} size={20} /></span>
+            <span class="sp-pill">{rel.badge}</span>
+          </div>
+          <h3>{rel.name}</h3>
+          <p>{rel.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sp-tool-docs {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .sp-doc-block {
+    padding: 1.5rem;
+  }
+  .sp-doc-block h2 {
+    margin: 0 0 1rem;
+    font-size: 1.35rem;
+  }
+  .sp-howto-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: var(--on-surface-variant);
+  }
+  .sp-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .sp-faq-item {
+    background: var(--surface-container-low);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+  }
+  .sp-faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--on-surface);
+  }
+  .sp-faq-item p {
+    margin: 0.6rem 0 0;
+    color: var(--on-surface-variant);
+    font-size: 0.925rem;
+  }
+  .sp-rel-card {
+    padding: 1.25rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    transition: transform 0.15s ease;
+  }
+  .sp-rel-card:hover {
+    transform: translateY(-2px);
+  }
+  .sp-rel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sp-rel-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-md);
+    background: var(--primary-fixed);
+    color: var(--on-primary-fixed);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sp-rel-card h3 {
+    margin: 0.25rem 0 0;
+    font-size: 1.05rem;
+  }
+  .sp-rel-card p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+  }
+</style>

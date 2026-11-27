@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="About SpinPick"
+  description="Why SpinPick exists: fast, client-side random decision tools powered by browser crypto.getRandomValues() with zero logins."
+>
+  <article class="sp-legal-page sp-card">
+    <span class="sp-pill">Independent Web Utility</span>
+    <h1>About SpinPick</h1>
+    <p>
+      SpinPick is a collection of nine client-side random decision utilities built for classrooms, livestreams, game nights, and team standups. Every draw runs directly in your browser using <code>window.crypto.getRandomValues()</code> so there is no server latency and no list data leaves your device.
+    </p>
+    <div class="sp-metrics-row">
+      <div><strong>0ms</strong><span>Server Latency</span></div>
+      <div><strong>0</strong><span>Account Logins</span></div>
+      <div><strong>9</strong><span>Client-Side Tools</span></div>
+    </div>
+    <h2>How Randomness Works</h2>
+    <p>
+      Instead of predictable <code>Math.random()</code>, SpinPick samples unsigned 32-bit integers from your browser's Web Crypto API with rejection sampling to eliminate modulo bias.
+    </p>
+    <h2>Need Help or Found a Bug?</h2>
+    <p>Visit the <a href="/contact/">Contact page</a> or browse all utilities on the <a href="/tools/">Tools Hub</a>.</p>
+  </article>
+</Layout>
+
+<style>
+  .sp-legal-page { padding: 2rem; max-width: 820px; margin: 0 auto; }
+  .sp-legal-page h1 { margin: 0.75rem 0 1rem; font-size: 2rem; }
+  .sp-legal-page h2 { margin: 1.75rem 0 0.5rem; font-size: 1.25rem; }
+  .sp-legal-page p { color: var(--on-surface-variant); line-height: 1.65; }
+  .sp-metrics-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; padding: 1rem; background: var(--surface-container-low); border-radius: var(--radius-md); text-align: center; }
+  .sp-metrics-row strong { display: block; font-size: 1.75rem; color: var(--primary); }
+  .sp-metrics-row span { font-size: 0.8rem; color: var(--on-surface-variant); }
+</style>

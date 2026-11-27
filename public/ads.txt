@@ -1,0 +1,1 @@
+# SpinPick ads.txt — populated once Adsterra / Clickadu publisher lines are issued for spinpick.pages.dev

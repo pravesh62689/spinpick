@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Disclaimer"
+  description="SpinPick disclaimer for casual, classroom, and entertainment randomizers."
+>
+  <article class="sp-legal-page sp-card">
+    <h1>Disclaimer</h1>
+    <p>
+      SpinPick utilities are designed for casual decision-making, classroom participation, team splitting, tabletop games, and entertainment. While SpinPick uses browser <code>crypto.getRandomValues()</code> for unbiased draws, it is not certified for regulated gambling, legal lotteries, or cryptographic key generation.
+    </p>
+    <p>
+      SpinPick is not responsible for outcomes of giveaways, raffles, or contests conducted by third parties using these tools.
+    </p>
+  </article>
+</Layout>
+
+<style>
+  .sp-legal-page { padding: 2rem; max-width: 820px; margin: 0 auto; }
+  .sp-legal-page h1 { margin: 0 0 1rem; font-size: 2rem; }
+  .sp-legal-page p { color: var(--on-surface-variant); line-height: 1.65; }
+</style>

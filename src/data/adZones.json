@@ -1,0 +1,49 @@
+{
+  "enabled": false,
+  "siteId": "",
+  "units": {
+    "popunder": {
+      "id": "",
+      "name": "SpinPick_Popunder_1",
+      "enabled": false,
+      "src": ""
+    },
+    "728x90": {
+      "id": "",
+      "name": "SpinPick_728x90_1",
+      "enabled": false,
+      "key": "",
+      "width": 728,
+      "height": 90,
+      "src": ""
+    },
+    "300x250": {
+      "id": "",
+      "name": "SpinPick_300x250_1",
+      "enabled": false,
+      "key": "",
+      "width": 300,
+      "height": 250,
+      "src": ""
+    },
+    "320x50": {
+      "id": "",
+      "name": "SpinPick_320x50_1",
+      "enabled": false,
+      "key": "",
+      "width": 320,
+      "height": 50,
+      "src": ""
+    }
+  },
+  "networks": {
+    "adsterra": {
+      "siteId": "",
+      "status": "pending_human_setup"
+    },
+    "clickadu": {
+      "siteId": "",
+      "status": "pending_human_setup"
+    }
+  }
+}

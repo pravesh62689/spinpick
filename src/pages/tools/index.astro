@@ -1,0 +1,163 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Icon from '../../components/Icon.astro';
+import AdsterraUnit from '../../components/AdsterraUnit.astro';
+import { TOOLS } from '../../data/tools';
+---
+<Layout
+  title="All Random Decision Tools Hub"
+  description="Browse all 9 SpinPick randomizers for classrooms, streams, game nights, and team standups."
+>
+  <section class="sp-hub-head">
+    <h1>Tools Hub</h1>
+    <p>Search or filter all 9 client-side randomizers. Every tool runs locally in your browser.</p>
+
+    <div class="sp-filter-bar sp-card">
+      <div class="sp-search-wrap">
+        <Icon name="search" size={18} />
+        <input id="hubSearchInput" class="sp-input" type="search" placeholder="Search tools (wheel, dice, team, timer)..." />
+      </div>
+      <div class="sp-filter-pills" id="hubFilterPills">
+        <button type="button" class="sp-filter-btn active" data-cat="all">All (9)</button>
+        <button type="button" class="sp-filter-btn" data-cat="classroom">Classroom</button>
+        <button type="button" class="sp-filter-btn" data-cat="streamer">Streaming</button>
+        <button type="button" class="sp-filter-btn" data-cat="games">Games</button>
+        <button type="button" class="sp-filter-btn" data-cat="work">Work</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="sp-grid-tools" id="hubToolsGrid">
+    {TOOLS.map((tool) => (
+      <a
+        href={`/tools/${tool.slug}/`}
+        class="sp-card sp-hub-card"
+        data-category={tool.category}
+        data-search={`${tool.name} ${tool.description} ${tool.categoryLabel}`.toLowerCase()}
+      >
+        <div class="sp-hub-card-top">
+          <span class="sp-hub-icon"><Icon name={tool.icon} size={22} /></span>
+          <span class="sp-pill">{tool.categoryLabel}</span>
+        </div>
+        <h2>{tool.name}</h2>
+        <p>{tool.description}</p>
+      </a>
+    ))}
+  </div>
+
+  <AdsterraUnit unit="300x250" />
+</Layout>
+
+<script is:inline>
+  (function () {
+    const input = document.getElementById('hubSearchInput');
+    const buttons = document.querySelectorAll('.sp-filter-btn');
+    const cards = document.querySelectorAll('.sp-hub-card');
+    let activeCat = 'all';
+
+    function applyFilter() {
+      const q = (input && input.value ? input.value : '').trim().toLowerCase();
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const text = card.getAttribute('data-search') || '';
+        const matchCat = activeCat === 'all' || cat === activeCat;
+        const matchText = !q || text.includes(q);
+        card.style.display = matchCat && matchText ? 'flex' : 'none';
+      });
+    }
+
+    if (input) input.addEventListener('input', applyFilter);
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.getAttribute('data-cat') || 'all';
+        applyFilter();
+      });
+    });
+  })();
+</script>
+
+<style>
+  .sp-hub-head {
+    margin-bottom: 1.5rem;
+  }
+  .sp-hub-head h1 {
+    margin: 0 0 0.35rem;
+    font-size: 2rem;
+  }
+  .sp-hub-head p {
+    margin: 0 0 1rem;
+    color: var(--on-surface-variant);
+  }
+  .sp-filter-bar {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .sp-filter-bar {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  .sp-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+    max-width: 340px;
+  }
+  .sp-filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .sp-filter-btn {
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--surface-container);
+    color: var(--on-surface-variant);
+  }
+  .sp-filter-btn.active {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+  .sp-hub-card {
+    padding: 1.25rem;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .sp-hub-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sp-hub-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-md);
+    background: var(--primary-fixed);
+    color: var(--on-primary-fixed);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sp-hub-card h2 {
+    margin: 0.25rem 0 0;
+    font-size: 1.15rem;
+  }
+  .sp-hub-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--on-surface-variant);
+  }
+</style>

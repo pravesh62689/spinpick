@@ -1,0 +1,117 @@
+---
+import Icon from './Icon.astro';
+---
+<footer class="sp-footer">
+  <div class="sp-container sp-footer-grid">
+    <div class="sp-footer-brand">
+      <div class="sp-footer-logo">
+        <Icon name="disc" size={20} />
+        <span>SpinPick</span>
+      </div>
+      <p class="sp-footer-desc">
+        Client-side random decision tools powered by browser <code>crypto.getRandomValues()</code>. Fast, fair, and free.
+      </p>
+      <span class="sp-pill"><Icon name="shield" size={14} /> Zero Cloud Tracking</span>
+    </div>
+
+    <div class="sp-footer-cols">
+      <div>
+        <p class="sp-footer-col-title">Spinners &amp; Picks</p>
+        <a href="/tools/wheel-spinner/">Wheel Spinner</a>
+        <a href="/tools/name-picker/">Name Picker</a>
+        <a href="/tools/team-generator/">Team Generator</a>
+        <a href="/tools/yes-no-wheel/">Yes / No Wheel</a>
+        <a href="/tools/">All Tools Hub</a>
+      </div>
+      <div>
+        <p class="sp-footer-col-title">Numbers &amp; Games</p>
+        <a href="/tools/random-number/">Random Number</a>
+        <a href="/tools/dice-roller/">Dice Roller</a>
+        <a href="/tools/coin-flip/">Coin Flip</a>
+        <a href="/tools/random-letter/">Random Letter</a>
+        <a href="/tools/countdown-timer/">Countdown Timer</a>
+      </div>
+      <div>
+        <p class="sp-footer-col-title">Trust &amp; Sister Sites</p>
+        <a href="/about/">About SpinPick</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Service</a>
+        <a href="/disclaimer/">Disclaimer</a>
+        <a href="https://filebrik.pages.dev/" rel="noopener">FileBrik PDF &amp; Image Tools</a>
+      </div>
+    </div>
+  </div>
+  <div class="sp-footer-bottom">
+    <div class="sp-container">
+      <p>© 2026 SpinPick. All random draws execute locally in your browser.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .sp-footer {
+    margin-top: 4rem;
+    padding-top: 3rem;
+    background: var(--surface-container-low);
+    border-top: 1px solid var(--outline-variant);
+  }
+  .sp-footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  @media (min-width: 860px) {
+    .sp-footer-grid {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+  .sp-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.65rem;
+  }
+  .sp-footer-desc {
+    color: var(--on-surface-variant);
+    font-size: 0.875rem;
+    max-width: 300px;
+    margin: 0 0 0.85rem;
+  }
+  .sp-footer-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+  }
+  .sp-footer-col-title {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--on-surface);
+  }
+  .sp-footer-cols a {
+    display: block;
+    text-decoration: none;
+    color: var(--on-surface-variant);
+    font-size: 0.875rem;
+    margin-bottom: 0.45rem;
+  }
+  .sp-footer-cols a:hover {
+    color: var(--primary);
+  }
+  .sp-footer-bottom {
+    border-top: 1px solid var(--outline-variant);
+    padding: 1rem 0;
+    font-size: 0.8rem;
+    color: var(--on-surface-variant);
+  }
+  .sp-footer-bottom p {
+    margin: 0;
+  }
+</style>

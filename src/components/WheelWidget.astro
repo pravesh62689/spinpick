@@ -1,0 +1,529 @@
+---
+interface Props {
+  heading?: string;
+}
+const { heading = 'SpinPick Wheel Spinner' } = Astro.props;
+---
+<section class="sp-wheel-arena" id="wheelArena">
+  <div class="sp-status-bar">
+    <span class="sp-pill">
+      <span class="sp-dot"></span>
+      Client-Side CSPRNG • Zero Server Latency
+    </span>
+    <span class="sp-pill" id="entryCounterPill">8 Entries Active</span>
+  </div>
+
+  <div class="sp-wheel-grid">
+    <div class="sp-wheel-stage sp-card-soft" id="wheelStage">
+      <div class="sp-winner-banner" id="winnerBanner" role="status" aria-live="polite" hidden>
+        <div>
+          <span class="sp-winner-label">Selected Pick</span>
+          <strong class="sp-winner-name" id="winnerName"></strong>
+        </div>
+        <div class="sp-winner-actions">
+          <button type="button" class="sp-btn sp-btn-secondary" id="removeWinnerNowBtn">Remove</button>
+          <button type="button" class="sp-btn sp-btn-secondary" id="dismissWinnerBtn" aria-label="Dismiss winner">✕</button>
+        </div>
+      </div>
+
+      <div class="sp-canvas-wrap">
+        <div class="sp-pointer" aria-hidden="true"></div>
+        <canvas id="wheelCanvas" width="760" height="760" aria-label={heading}></canvas>
+        <button type="button" id="hubSpinBtn" class="sp-hub-btn" aria-label="Spin wheel">
+          <span>SPIN</span>
+        </button>
+      </div>
+
+      <div class="sp-spin-cta">
+        <button type="button" id="mainSpinBtn" class="sp-btn sp-btn-primary sp-spin-main">
+          Spin the Wheel
+        </button>
+        <p class="sp-kbd-hint">Press <kbd>Space</kbd> or click the wheel to spin</p>
+      </div>
+
+      <div class="sp-action-strip">
+        <button type="button" class="sp-btn sp-btn-secondary" id="shuffleBtn">Shuffle</button>
+        <button type="button" class="sp-btn sp-btn-secondary" id="sortBtn">Sort A–Z</button>
+        <label class="sp-toggle-chip">
+          <input type="checkbox" id="removeWinnerCheck" />
+          <span>Remove Winner</span>
+        </label>
+        <button type="button" class="sp-btn sp-btn-secondary" id="soundToggleBtn" aria-pressed="true">Sound: ON</button>
+        <button type="button" class="sp-btn sp-btn-secondary" id="shareUrlBtn">Share Link</button>
+        <button type="button" class="sp-btn sp-btn-secondary" id="fullscreenBtn">Fullscreen</button>
+      </div>
+    </div>
+
+    <div class="sp-entries-panel sp-card-soft">
+      <div class="sp-panel-head">
+        <h2>Entries List</h2>
+        <button type="button" class="sp-clear-btn" id="clearAllBtn">Clear All</button>
+      </div>
+
+      <div class="sp-presets" aria-label="Quick presets">
+        <button type="button" class="sp-preset-chip" data-preset="students">Students</button>
+        <button type="button" class="sp-preset-chip" data-preset="lunch">Lunch Spots</button>
+        <button type="button" class="sp-preset-chip" data-preset="yesno">Yes / No / Maybe</button>
+        <button type="button" class="sp-preset-chip" data-preset="numbers">Numbers 1–10</button>
+        <button type="button" class="sp-preset-chip" data-preset="movies">Movie Night</button>
+      </div>
+
+      <label for="entriesTextarea" class="sr-only">Entries (one per line)</label>
+      <textarea
+        id="entriesTextarea"
+        class="sp-textarea sp-entries-box"
+        rows="10"
+        placeholder="Enter one option per line..."
+      ></textarea>
+      <p class="sp-share-status" id="shareStatus" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { randomFloat, shuffleArray, playTone, playWinChime, launchConfetti } from '../lib/random';
+  import { triggerPopunderAfterResult } from '../lib/adManager';
+
+  const PRESETS: Record<string, string[]> = {
+    students: ['Aarav', 'Emma', 'Liam', 'Sophia', 'Noah', 'Priya', 'Lucas', 'Maya'],
+    lunch: ['Tacos', 'Ramen', 'Pizza', 'Salad Bowl', 'Biryani', 'Burgers'],
+    yesno: ['Yes', 'No', 'Maybe'],
+    numbers: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'],
+    movies: ['Sci-Fi', 'Comedy', 'Thriller', 'Animation', 'Documentary', 'Action'],
+  };
+
+  const SLICE_COLORS = ['#5341cd', '#006b55', '#6c5ce7', '#926b15', '#4029ba', '#00896d', '#755300', '#3d5afe'];
+
+  const canvas = document.getElementById('wheelCanvas') as HTMLCanvasElement | null;
+  const ctx = canvas?.getContext('2d') || null;
+  const textarea = document.getElementById('entriesTextarea') as HTMLTextAreaElement | null;
+  const counterPill = document.getElementById('entryCounterPill');
+  const winnerBanner = document.getElementById('winnerBanner');
+  const winnerNameEl = document.getElementById('winnerName');
+  const wheelStage = document.getElementById('wheelStage');
+  const mainSpinBtn = document.getElementById('mainSpinBtn') as HTMLButtonElement | null;
+  const hubSpinBtn = document.getElementById('hubSpinBtn') as HTMLButtonElement | null;
+  const removeWinnerCheck = document.getElementById('removeWinnerCheck') as HTMLInputElement | null;
+  const soundToggleBtn = document.getElementById('soundToggleBtn') as HTMLButtonElement | null;
+  const shareStatus = document.getElementById('shareStatus');
+
+  let entries: string[] = [];
+  let currentAngle = 0;
+  let spinning = false;
+  let soundOn = true;
+  let lastWinnerIndex = -1;
+
+  function loadInitialEntries() {
+    const hash = window.location.hash;
+    if (hash.startsWith('#entries=')) {
+      try {
+        const decoded = decodeURIComponent(hash.slice('#entries='.length));
+        const parsed = decoded.split('|').map((s) => s.trim()).filter(Boolean);
+        if (parsed.length) {
+          entries = parsed;
+          return;
+        }
+      } catch {}
+    }
+    try {
+      const saved = localStorage.getItem('sp_wheel_entries');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length) {
+          entries = parsed;
+          return;
+        }
+      }
+    } catch {}
+    entries = [...PRESETS.students];
+  }
+
+  function syncEntries(save = true) {
+    if (textarea) textarea.value = entries.join('\n');
+    if (counterPill) counterPill.textContent = `${entries.length} ${entries.length === 1 ? 'Entry' : 'Entries'} Active`;
+    if (save) {
+      try { localStorage.setItem('sp_wheel_entries', JSON.stringify(entries)); } catch {}
+    }
+    drawWheel();
+  }
+
+  function drawWheel() {
+    if (!canvas || !ctx) return;
+    const w = canvas.width;
+    const h = canvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const r = cx - 12;
+    ctx.clearRect(0, 0, w, h);
+
+    const list = entries.length ? entries : ['Add entries'];
+    const slice = (Math.PI * 2) / list.length;
+
+    for (let i = 0; i < list.length; i++) {
+      const start = currentAngle + i * slice;
+      const end = start + slice;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, end);
+      ctx.closePath();
+      ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ffffff';
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(start + slice / 2);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `700 ${list.length > 16 ? 20 : 26}px Inter, system-ui, sans-serif`;
+      const label = list[i].length > 16 ? `${list[i].slice(0, 15)}…` : list[i];
+      ctx.fillText(label, r - 28, 9);
+      ctx.restore();
+    }
+  }
+
+  function spin() {
+    if (spinning || entries.length === 0) return;
+    spinning = true;
+    if (winnerBanner) winnerBanner.hidden = true;
+    if (mainSpinBtn) mainSpinBtn.disabled = true;
+    if (hubSpinBtn) hubSpinBtn.disabled = true;
+
+    const startAngle = currentAngle;
+    const extraTurns = 6 + randomFloat() * 4;
+    const targetDelta = extraTurns * Math.PI * 2 + randomFloat() * Math.PI * 2;
+    const duration = 3800;
+    const startTime = performance.now();
+    let lastSliceIdx = -1;
+
+    const step = (now: number) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      currentAngle = startAngle + targetDelta * ease;
+      drawWheel();
+
+      const slice = (Math.PI * 2) / entries.length;
+      const pointerAngle = (-Math.PI / 2 - currentAngle) % (Math.PI * 2);
+      const norm = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+      const idx = Math.floor(norm / slice) % entries.length;
+
+      if (soundOn && idx !== lastSliceIdx && t < 0.96) {
+        lastSliceIdx = idx;
+        playTone(420 + (idx % 4) * 35, 25, 'triangle', 0.03);
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        spinning = false;
+        if (mainSpinBtn) mainSpinBtn.disabled = false;
+        if (hubSpinBtn) hubSpinBtn.disabled = false;
+        lastWinnerIndex = idx;
+        const winner = entries[idx];
+        if (winnerNameEl) winnerNameEl.textContent = winner;
+        if (winnerBanner) winnerBanner.hidden = false;
+        if (soundOn) playWinChime();
+        launchConfetti(wheelStage);
+        triggerPopunderAfterResult(window.location.pathname);
+
+        if (removeWinnerCheck?.checked && entries.length > 1) {
+          entries.splice(idx, 1);
+          syncEntries(true);
+        }
+      }
+    };
+    requestAnimationFrame(step);
+  }
+
+  if (textarea) {
+    textarea.addEventListener('input', () => {
+      entries = textarea.value.split('\n').map((s) => s.trim()).filter(Boolean);
+      if (counterPill) counterPill.textContent = `${entries.length} ${entries.length === 1 ? 'Entry' : 'Entries'} Active`;
+      try { localStorage.setItem('sp_wheel_entries', JSON.stringify(entries)); } catch {}
+      drawWheel();
+    });
+  }
+
+  mainSpinBtn?.addEventListener('click', spin);
+  hubSpinBtn?.addEventListener('click', spin);
+  canvas?.addEventListener('click', spin);
+
+  document.getElementById('shuffleBtn')?.addEventListener('click', () => {
+    entries = shuffleArray(entries);
+    syncEntries(true);
+  });
+
+  document.getElementById('sortBtn')?.addEventListener('click', () => {
+    entries = [...entries].sort((a, b) => a.localeCompare(b));
+    syncEntries(true);
+  });
+
+  document.getElementById('clearAllBtn')?.addEventListener('click', () => {
+    entries = [];
+    syncEntries(true);
+  });
+
+  document.getElementById('dismissWinnerBtn')?.addEventListener('click', () => {
+    if (winnerBanner) winnerBanner.hidden = true;
+  });
+
+  document.getElementById('removeWinnerNowBtn')?.addEventListener('click', () => {
+    if (lastWinnerIndex >= 0 && lastWinnerIndex < entries.length && entries.length > 1) {
+      entries.splice(lastWinnerIndex, 1);
+      syncEntries(true);
+      if (winnerBanner) winnerBanner.hidden = true;
+    }
+  });
+
+  soundToggleBtn?.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundToggleBtn.textContent = soundOn ? 'Sound: ON' : 'Sound: OFF';
+    soundToggleBtn.setAttribute('aria-pressed', String(soundOn));
+  });
+
+  document.getElementById('shareUrlBtn')?.addEventListener('click', async () => {
+    const encoded = encodeURIComponent(entries.join('|'));
+    const url = `${window.location.origin}${window.location.pathname}#entries=${encoded}`;
+    window.history.replaceState(null, '', `#entries=${encoded}`);
+    try {
+      await navigator.clipboard.writeText(url);
+      if (shareStatus) shareStatus.textContent = 'Share link copied to clipboard.';
+    } catch {
+      if (shareStatus) shareStatus.textContent = 'URL hash updated — copy from your address bar.';
+    }
+  });
+
+  document.getElementById('fullscreenBtn')?.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      wheelStage?.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  document.querySelectorAll('.sp-preset-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-preset') || 'students';
+      if (PRESETS[key]) {
+        entries = [...PRESETS[key]];
+        syncEntries(true);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (e.code === 'Space' && tag !== 'TEXTAREA' && tag !== 'INPUT' && tag !== 'BUTTON') {
+      e.preventDefault();
+      spin();
+    }
+  });
+
+  loadInitialEntries();
+  syncEntries(false);
+</script>
+
+<style>
+  .sp-wheel-arena {
+    margin-bottom: 2rem;
+  }
+  .sp-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .sp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--secondary);
+    display: inline-block;
+  }
+  .sp-wheel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  @media (min-width: 960px) {
+    .sp-wheel-grid {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+  .sp-wheel-stage {
+    position: relative;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+  .sp-winner-banner {
+    width: 100%;
+    background: var(--secondary);
+    color: var(--on-secondary);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    z-index: 30;
+  }
+  .sp-winner-banner[hidden] {
+    display: none;
+  }
+  .sp-winner-label {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .sp-winner-name {
+    font-size: 1.25rem;
+  }
+  .sp-winner-actions {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .sp-canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.5rem 0;
+  }
+  #wheelCanvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 9999px;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+  }
+  .sp-pointer {
+    position: absolute;
+    top: -10px;
+    z-index: 15;
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 26px solid var(--primary);
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.25));
+  }
+  .sp-hub-btn {
+    position: absolute;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 9999px;
+    border: 3px solid var(--primary);
+    background: var(--surface-container-lowest);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+  }
+  .sp-spin-cta {
+    width: 100%;
+    max-width: 380px;
+    margin-top: 1rem;
+    text-align: center;
+  }
+  .sp-spin-main {
+    width: 100%;
+    font-size: 1.1rem;
+  }
+  .sp-kbd-hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.8rem;
+    color: var(--on-surface-variant);
+  }
+  .sp-kbd-hint kbd {
+    background: var(--surface-container-highest);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+  .sp-action-strip {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .sp-toggle-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-full);
+    background: var(--surface-container);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sp-entries-panel {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .sp-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sp-panel-head h2 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+  .sp-clear-btn {
+    background: none;
+    border: none;
+    color: var(--error);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.875rem;
+  }
+  .sp-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .sp-preset-chip {
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .sp-preset-chip:hover {
+    background: var(--primary-fixed);
+    color: var(--on-primary-fixed);
+  }
+  .sp-entries-box {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.55;
+  }
+  .sp-share-status {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--secondary);
+    min-height: 1.1em;
+  }
+</style>

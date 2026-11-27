@@ -1,0 +1,173 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import { getToolBySlug } from '../../data/tools';
+
+const tool = getToolBySlug('name-picker');
+const url = 'https://spinpick.pages.dev/tools/name-picker/';
+const jsonLd = [
+  {
+    '@type': 'WebApplication',
+    name: tool.name,
+    url,
+    description: tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick.pages.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools Hub', item: 'https://spinpick.pages.dev/tools/' },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: url },
+    ],
+  },
+];
+---
+<Layout title={tool.title} description={tool.description} pageTitleFull={true} jsonLd={jsonLd}>
+  <div class="sp-tool-head">
+    <h1>{tool.name}</h1>
+    <p>{tool.description}</p>
+  </div>
+
+  <section class="sp-picker-grid">
+    <div class="sp-card-soft sp-picker-stage" id="pickerStage">
+      <div class="sp-result-box" aria-live="polite">
+        <span class="sp-pill" id="poolStatusPill">8 remaining in pool</span>
+        <div class="sp-picked-display" id="pickedDisplay">Ready to Pick</div>
+      </div>
+
+      <div class="sp-picker-controls">
+        <label class="sp-inline-field">
+          <span>Draw count</span>
+          <input type="number" id="drawCountInput" class="sp-input" min="1" max="20" value="1" />
+        </label>
+        <label class="sp-toggle-chip">
+          <input type="checkbox" id="noRepeatCheck" checked />
+          <span>No Repeats</span>
+        </label>
+      </div>
+
+      <div class="sp-picker-btns">
+        <button type="button" id="pickNameBtn" class="sp-btn sp-btn-primary">Pick Random Name</button>
+        <button type="button" id="resetPoolBtn" class="sp-btn sp-btn-secondary">Reset Pool</button>
+      </div>
+
+      <div class="sp-history-box">
+        <h3>Draw History</h3>
+        <ol id="pickHistoryList"></ol>
+      </div>
+    </div>
+
+    <div class="sp-card-soft sp-picker-list">
+      <label for="namesTextarea"><strong>Names (one per line)</strong></label>
+      <textarea id="namesTextarea" class="sp-textarea" rows="12">Aarav
+Emma
+Liam
+Sophia
+Noah
+Priya
+Lucas
+Maya</textarea>
+    </div>
+  </section>
+
+  <ToolArticle tool={tool} />
+</Layout>
+
+<script>
+  import { randomInt, playWinChime, launchConfetti } from '../../lib/random';
+  import { triggerPopunderAfterResult } from '../../lib/adManager';
+
+  const textarea = document.getElementById('namesTextarea') as HTMLTextAreaElement | null;
+  const drawCountInput = document.getElementById('drawCountInput') as HTMLInputElement | null;
+  const noRepeatCheck = document.getElementById('noRepeatCheck') as HTMLInputElement | null;
+  const pickedDisplay = document.getElementById('pickedDisplay');
+  const poolStatusPill = document.getElementById('poolStatusPill');
+  const historyList = document.getElementById('pickHistoryList');
+  const stage = document.getElementById('pickerStage');
+
+  let usedIndices = new Set<number>();
+
+  function getAllNames(): string[] {
+    return (textarea?.value || '').split('\n').map((s) => s.trim()).filter(Boolean);
+  }
+
+  function updateStatus() {
+    const names = getAllNames();
+    const remaining = noRepeatCheck?.checked ? Math.max(0, names.length - usedIndices.size) : names.length;
+    if (poolStatusPill) poolStatusPill.textContent = `${remaining} remaining in pool`;
+  }
+
+  document.getElementById('pickNameBtn')?.addEventListener('click', () => {
+    const names = getAllNames();
+    if (!names.length) return;
+    const noRepeat = Boolean(noRepeatCheck?.checked);
+    const count = Math.max(1, Math.min(20, parseInt(drawCountInput?.value || '1', 10) || 1));
+
+    let available = names
+      .map((name, idx) => ({ name, idx }))
+      .filter((item) => !noRepeat || !usedIndices.has(item.idx));
+
+    if (!available.length) {
+      if (pickedDisplay) pickedDisplay.textContent = 'Pool empty — click Reset Pool';
+      return;
+    }
+
+    const winners: string[] = [];
+    for (let i = 0; i < count && available.length > 0; i++) {
+      const pickPos = randomInt(0, available.length - 1);
+      const chosen = available[pickPos];
+      winners.push(chosen.name);
+      if (noRepeat) {
+        usedIndices.add(chosen.idx);
+        available.splice(pickPos, 1);
+      }
+    }
+
+    if (pickedDisplay) pickedDisplay.textContent = winners.join(', ');
+    if (historyList) {
+      const li = document.createElement('li');
+      li.textContent = winners.join(', ');
+      historyList.prepend(li);
+    }
+    updateStatus();
+    playWinChime();
+    launchConfetti(stage);
+    triggerPopunderAfterResult(window.location.pathname);
+  });
+
+  document.getElementById('resetPoolBtn')?.addEventListener('click', () => {
+    usedIndices.clear();
+    if (pickedDisplay) pickedDisplay.textContent = 'Pool reset — Ready';
+    if (historyList) historyList.innerHTML = '';
+    updateStatus();
+  });
+
+  textarea?.addEventListener('input', () => {
+    usedIndices.clear();
+    updateStatus();
+  });
+
+  noRepeatCheck?.addEventListener('change', updateStatus);
+  updateStatus();
+</script>
+
+<style>
+  .sp-tool-head { margin-bottom: 1.25rem; }
+  .sp-tool-head h1 { margin: 0 0 0.35rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  .sp-tool-head p { margin: 0; color: var(--on-surface-variant); }
+  .sp-picker-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  @media (min-width: 860px) { .sp-picker-grid { grid-template-columns: 7fr 5fr; } }
+  .sp-picker-stage, .sp-picker-list { position: relative; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; overflow: hidden; }
+  .sp-result-box { text-align: center; padding: 1.5rem; background: var(--surface-container-lowest); border-radius: var(--radius-md); border: 1px solid var(--outline-variant); }
+  .sp-picked-display { margin-top: 0.75rem; font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 800; color: var(--primary); }
+  .sp-picker-controls { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+  .sp-inline-field { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+  .sp-inline-field .sp-input { width: 5rem; }
+  .sp-toggle-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.5rem 0.9rem; border-radius: var(--radius-full); background: var(--surface-container); font-weight: 600; font-size: 0.875rem; cursor: pointer; }
+  .sp-picker-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .sp-history-box h3 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+  .sp-history-box ol { margin: 0; padding-left: 1.25rem; max-height: 150px; overflow-y: auto; color: var(--on-surface-variant); }
+</style>

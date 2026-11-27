@@ -1,0 +1,133 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import { getToolBySlug } from '../../data/tools';
+
+const tool = getToolBySlug('team-generator');
+const url = 'https://spinpick.pages.dev/tools/team-generator/';
+const jsonLd = [
+  {
+    '@type': 'WebApplication',
+    name: tool.name,
+    url,
+    description: tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick.pages.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools Hub', item: 'https://spinpick.pages.dev/tools/' },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: url },
+    ],
+  },
+];
+---
+<Layout title={tool.title} description={tool.description} pageTitleFull={true} jsonLd={jsonLd}>
+  <div class="sp-tool-head">
+    <h1>{tool.name}</h1>
+    <p>{tool.description}</p>
+  </div>
+
+  <section class="sp-team-layout">
+    <div class="sp-card-soft sp-team-inputs">
+      <label for="teamNamesInput"><strong>Participants (one per line)</strong></label>
+      <textarea id="teamNamesInput" class="sp-textarea" rows="10">Alex
+Blake
+Casey
+Devon
+Elena
+Farah
+Gabe
+Hannah
+Ishaan
+Jules</textarea>
+
+      <div class="sp-team-controls">
+        <label>
+          <span>Number of Teams</span>
+          <input type="number" id="teamCountInput" class="sp-input" min="2" max="12" value="2" />
+        </label>
+        <button type="button" id="generateTeamsBtn" class="sp-btn sp-btn-primary">Generate Teams</button>
+        <button type="button" id="copyTeamsBtn" class="sp-btn sp-btn-secondary">Copy Teams</button>
+      </div>
+      <p id="teamCopyMsg" class="sp-copy-msg" aria-live="polite"></p>
+    </div>
+
+    <div class="sp-team-results" id="teamResultsGrid"></div>
+  </section>
+
+  <ToolArticle tool={tool} />
+</Layout>
+
+<script>
+  import { shuffleArray } from '../../lib/random';
+  import { triggerPopunderAfterResult } from '../../lib/adManager';
+
+  const input = document.getElementById('teamNamesInput') as HTMLTextAreaElement | null;
+  const countInput = document.getElementById('teamCountInput') as HTMLInputElement | null;
+  const grid = document.getElementById('teamResultsGrid');
+  const copyMsg = document.getElementById('teamCopyMsg');
+  let lastTeams: string[][] = [];
+
+  function generate(fireAd = true) {
+    const names = (input?.value || '').split('\n').map((s) => s.trim()).filter(Boolean);
+    const numTeams = Math.max(2, Math.min(12, parseInt(countInput?.value || '2', 10) || 2));
+    const shuffled = shuffleArray(names);
+    const teams: string[][] = Array.from({ length: numTeams }, () => []);
+    shuffled.forEach((name, idx) => teams[idx % numTeams].push(name));
+    lastTeams = teams;
+
+    if (grid) {
+      grid.innerHTML = '';
+      teams.forEach((members, idx) => {
+        const card = document.createElement('div');
+        card.className = 'sp-card sp-team-card';
+        const h3 = document.createElement('h3');
+        h3.textContent = `Team ${idx + 1} (${members.length})`;
+        const ul = document.createElement('ul');
+        members.forEach((m) => {
+          const li = document.createElement('li');
+          li.textContent = m;
+          ul.appendChild(li);
+        });
+        card.appendChild(h3);
+        card.appendChild(ul);
+        grid.appendChild(card);
+      });
+    }
+    if (fireAd) triggerPopunderAfterResult(window.location.pathname);
+  }
+
+  document.getElementById('generateTeamsBtn')?.addEventListener('click', () => generate(true));
+  document.getElementById('copyTeamsBtn')?.addEventListener('click', async () => {
+    const text = lastTeams.map((m, i) => `Team ${i + 1}:\n${m.join('\n')}`).join('\n\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      if (copyMsg) copyMsg.textContent = 'Teams copied to clipboard.';
+    } catch {
+      if (copyMsg) copyMsg.textContent = 'Copy failed — select teams manually.';
+    }
+  });
+
+  generate(false);
+</script>
+
+<style>
+  .sp-tool-head { margin-bottom: 1.25rem; }
+  .sp-tool-head h1 { margin: 0 0 0.35rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  .sp-tool-head p { margin: 0; color: var(--on-surface-variant); }
+  .sp-team-layout { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: start; }
+  @media (min-width: 860px) { .sp-team-layout { grid-template-columns: 5fr 7fr; } }
+  .sp-team-inputs { padding: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem; }
+  .sp-team-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; }
+  .sp-team-controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; font-weight: 600; }
+  .sp-team-controls .sp-input { width: 6rem; }
+  .sp-copy-msg { margin: 0; font-size: 0.85rem; color: var(--secondary); min-height: 1.1em; }
+  .sp-team-results { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; }
+  :global(.sp-team-card) { padding: 1rem 1.25rem; }
+  :global(.sp-team-card h3) { margin: 0 0 0.5rem; font-size: 1rem; color: var(--primary); }
+  :global(.sp-team-card ul) { margin: 0; padding-left: 1.1rem; color: var(--on-surface-variant); }
+</style>

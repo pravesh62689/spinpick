@@ -1,0 +1,163 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ToolArticle from '../../components/ToolArticle.astro';
+import { getToolBySlug } from '../../data/tools';
+
+const tool = getToolBySlug('countdown-timer');
+const url = 'https://spinpick.pages.dev/tools/countdown-timer/';
+const jsonLd = [
+  {
+    '@type': 'WebApplication',
+    name: tool.name,
+    url,
+    description: tool.description,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://spinpick.pages.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Tools Hub', item: 'https://spinpick.pages.dev/tools/' },
+      { '@type': 'ListItem', position: 3, name: tool.name, item: url },
+    ],
+  },
+];
+---
+<Layout title={tool.title} description={tool.description} pageTitleFull={true} jsonLd={jsonLd}>
+  <div class="sp-tool-head">
+    <h1>{tool.name}</h1>
+    <p>{tool.description}</p>
+  </div>
+
+  <section class="sp-card-soft sp-timer-stage" id="timerStage">
+    <div class="sp-timer-presets">
+      <button type="button" class="sp-btn sp-btn-secondary timer-preset" data-sec="30">30s</button>
+      <button type="button" class="sp-btn sp-btn-secondary timer-preset" data-sec="60">1m</button>
+      <button type="button" class="sp-btn sp-btn-secondary timer-preset" data-sec="180">3m</button>
+      <button type="button" class="sp-btn sp-btn-secondary timer-preset" data-sec="300">5m</button>
+      <button type="button" class="sp-btn sp-btn-secondary timer-preset" data-sec="600">10m</button>
+    </div>
+
+    <div class="sp-timer-readout" id="timerReadout" aria-live="polite">03:00</div>
+
+    <div class="sp-timer-custom">
+      <label>
+        <span>Min</span>
+        <input type="number" id="timerMinInput" class="sp-input" min="0" max="99" value="3" />
+      </label>
+      <label>
+        <span>Sec</span>
+        <input type="number" id="timerSecInput" class="sp-input" min="0" max="59" value="0" />
+      </label>
+      <button type="button" id="setCustomTimerBtn" class="sp-btn sp-btn-secondary">Set</button>
+    </div>
+
+    <div class="sp-timer-actions">
+      <button type="button" id="startTimerBtn" class="sp-btn sp-btn-primary">Start</button>
+      <button type="button" id="pauseTimerBtn" class="sp-btn sp-btn-secondary">Pause</button>
+      <button type="button" id="resetTimerBtn" class="sp-btn sp-btn-secondary">Reset</button>
+      <button type="button" id="timerSoundBtn" class="sp-btn sp-btn-secondary">Chime: ON</button>
+      <button type="button" id="timerFullscreenBtn" class="sp-btn sp-btn-secondary">Fullscreen</button>
+    </div>
+  </section>
+
+  <ToolArticle tool={tool} />
+</Layout>
+
+<script>
+  import { playWinChime } from '../../lib/random';
+  import { triggerPopunderAfterResult } from '../../lib/adManager';
+
+  const readout = document.getElementById('timerReadout');
+  const minInput = document.getElementById('timerMinInput') as HTMLInputElement | null;
+  const secInput = document.getElementById('timerSecInput') as HTMLInputElement | null;
+  const soundBtn = document.getElementById('timerSoundBtn');
+  const stage = document.getElementById('timerStage');
+
+  let baseSeconds = 180;
+  let remainingMs = 180_000;
+  let endTime = 0;
+  let intervalId: number | null = null;
+  let chimeOn = true;
+
+  function render() {
+    const totalSec = Math.max(0, Math.ceil(remainingMs / 1000));
+    const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    const s = String(totalSec % 60).padStart(2, '0');
+    if (readout) readout.textContent = `${m}:${s}`;
+  }
+
+  function stopInterval() {
+    if (intervalId !== null) {
+      window.clearInterval(intervalId);
+      intervalId = null;
+    }
+  }
+
+  function setDuration(secs: number) {
+    stopInterval();
+    baseSeconds = Math.max(1, secs);
+    remainingMs = baseSeconds * 1000;
+    render();
+  }
+
+  document.querySelectorAll('.timer-preset').forEach((btn) => {
+    btn.addEventListener('click', () => setDuration(parseInt(btn.getAttribute('data-sec') || '60', 10)));
+  });
+
+  document.getElementById('setCustomTimerBtn')?.addEventListener('click', () => {
+    const m = Math.max(0, parseInt(minInput?.value || '0', 10) || 0);
+    const s = Math.max(0, Math.min(59, parseInt(secInput?.value || '0', 10) || 0));
+    setDuration(Math.max(1, m * 60 + s));
+  });
+
+  document.getElementById('startTimerBtn')?.addEventListener('click', () => {
+    if (intervalId !== null) return;
+    if (remainingMs <= 0) remainingMs = baseSeconds * 1000;
+    endTime = Date.now() + remainingMs;
+    intervalId = window.setInterval(() => {
+      remainingMs = Math.max(0, endTime - Date.now());
+      render();
+      if (remainingMs <= 0) {
+        stopInterval();
+        if (chimeOn) playWinChime();
+        triggerPopunderAfterResult(window.location.pathname);
+      }
+    }, 200);
+  });
+
+  document.getElementById('pauseTimerBtn')?.addEventListener('click', () => {
+    if (intervalId !== null) {
+      remainingMs = Math.max(0, endTime - Date.now());
+      stopInterval();
+      render();
+    }
+  });
+
+  document.getElementById('resetTimerBtn')?.addEventListener('click', () => setDuration(baseSeconds));
+  soundBtn?.addEventListener('click', () => {
+    chimeOn = !chimeOn;
+    soundBtn.textContent = chimeOn ? 'Chime: ON' : 'Chime: OFF';
+  });
+  document.getElementById('timerFullscreenBtn')?.addEventListener('click', () => {
+    if (!document.fullscreenElement) stage?.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  });
+
+  render();
+</script>
+
+<style>
+  .sp-tool-head { margin-bottom: 1.25rem; }
+  .sp-tool-head h1 { margin: 0 0 0.35rem; font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  .sp-tool-head p { margin: 0; color: var(--on-surface-variant); }
+  .sp-timer-stage { padding: 2rem 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+  .sp-timer-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+  .sp-timer-readout { font-size: clamp(3.25rem, 10vw, 5.5rem); font-weight: 800; font-variant-numeric: tabular-nums; color: var(--primary); letter-spacing: -0.03em; }
+  .sp-timer-custom { display: flex; align-items: flex-end; gap: 0.65rem; }
+  .sp-timer-custom label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.8rem; font-weight: 600; }
+  .sp-timer-custom .sp-input { width: 5rem; }
+  .sp-timer-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; }
+</style>

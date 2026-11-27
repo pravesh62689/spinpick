@@ -1,0 +1,111 @@
+---
+import { execSync } from 'node:child_process';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import AdsterraUnit from '../components/AdsterraUnit.astro';
+import { isAdsEnabled, isExemptRoute } from '../lib/adManager';
+import adZones from '../data/adZones.json';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  pageTitleFull?: boolean;
+}
+
+const { title, description, noindex = false, jsonLd, pageTitleFull = false } = Astro.props;
+const siteOrigin = Astro.site?.origin || 'https://spinpick.pages.dev';
+const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(normalizedPath, siteOrigin);
+const ogImageUrl = new URL('/og-default.png', siteOrigin).href;
+const adsEnabled = isAdsEnabled(import.meta.env.PUBLIC_ADS_ENABLED);
+const exempt = isExemptRoute(Astro.url.pathname);
+const stickyActive = Boolean(adsEnabled && !exempt && adZones.units?.['320x50']?.enabled && adZones.units?.['320x50']?.src);
+const fullTitle = pageTitleFull ? title : `${title} | SpinPick`;
+
+const rawSha =
+  process.env.CF_PAGES_COMMIT_SHA ||
+  process.env.GITHUB_SHA ||
+  (() => {
+    try {
+      return execSync('git rev-parse --short HEAD', { encoding: 'utf8' }).trim();
+    } catch {
+      return 'local';
+    }
+  })();
+const buildSha = rawSha.slice(0, 7);
+
+const ldGraph = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const breadcrumbLd = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteOrigin}/` },
+    ...(normalizedPath !== '/'
+      ? [{ '@type': 'ListItem', position: 2, name: title, item: canonicalUrl.href }]
+      : []),
+  ],
+};
+const fullLd = ldGraph.some((x) => x['@type'] === 'BreadcrumbList') ? ldGraph : [...ldGraph, breadcrumbLd];
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="sp-build" content={buildSha} />
+  {noindex && <meta name="robots" content="noindex,follow" />}
+  <link rel="canonical" href={canonicalUrl.href} />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl.href} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImageUrl} />
+  <meta property="og:site_name" content="SpinPick" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+
+  <script is:inline>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sp_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+    })();
+  </script>
+
+  <script is:inline define:vars={{ adsEnabled }}>
+    window.PUBLIC_ADS_ENABLED = adsEnabled;
+  </script>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': fullLd })}
+  />
+</head>
+<body class={stickyActive ? 'has-mobile-sticky-ad' : ''}>
+  <Header />
+  <main class="sp-container sp-main">
+    <slot />
+  </main>
+  <AdsterraUnit unit="320x50" />
+  <Footer />
+</body>
+</html>
+
+<style>
+  .sp-main {
+    padding-top: 1.5rem;
+    min-height: 70vh;
+  }
+</style>
