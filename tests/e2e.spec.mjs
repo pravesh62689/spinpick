@@ -13,7 +13,7 @@ const TOOL_ROUTES = [
 ];
 
 test('Home, Tools Hub, and all 9 tools load with zero console errors and no horizontal overflow', async ({ page }) => {
-  const errors: string[] = [];
+  const errors = [];
   page.on('pageerror', (err) => errors.push(err.message));
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text());
