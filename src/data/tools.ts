@@ -20,6 +20,7 @@ export interface ToolDef {
     | 'timer';
   badge: string;
   howTo: string[];
+  whyUse?: string;
   faq: { q: string; a: string }[];
   related: string[];
 }

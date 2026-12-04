@@ -25,6 +25,13 @@ const relatedTools = tool.related
     </ol>
   </div>
 
+  {tool.whyUse && (
+    <div class="sp-doc-block sp-card">
+      <h2>Why use this tool</h2>
+      <p class="sp-prose">{tool.whyUse}</p>
+    </div>
+  )}
+
   <AdsterraUnit unit="native" />
   <AdsterraUnit unit="300x250" />
 
@@ -39,6 +46,8 @@ const relatedTools = tool.related
       ))}
     </div>
   </div>
+
+  <AdsterraUnit unit="300x250" />
 
   <div class="sp-doc-block">
     <h2>Related Decision Tools</h2>
